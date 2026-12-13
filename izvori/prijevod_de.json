@@ -556,6 +556,10 @@
   "E14": [
    "Boot auf dem Lepenica-See",
    "Ein kleines Boot, das Besucher über den Lepenica-See fährt. Die Anlegestelle ist am Ufer bei der Bar Lepenice Lake. Prüfe vor dem Besuch, ob es fährt."
+  ],
+  "H59": [
+   "Statue von Petar Klepac, Mali Lug",
+   "Statue von Petar Klepac, dem Helden der Sagen aus dem Kupa- und Čabranka-Tal: ein schwacher Hirte, der Riesenkräfte bekam und die Türken vertrieb."
   ]
  },
  "rute": {
@@ -912,6 +916,10 @@
    "lov": [
     "Jagdsaison",
     "Trag im Wald etwas Auffälliges und bleib auf markierten Wegen."
+   ],
+   "zeleni-vir": [
+    "Zeleni vir und Vražji prolaz: im Winter geschlossen",
+    "Das Ausflugsziel ist bis zum Frühjahr geschlossen; den Öffnungstermin gibt zelenivir.com.hr bekannt. Wenn geöffnet ist, geht man zu Fuß zum Eingang, weil die Straße für Autos gesperrt ist, und für den Vražji prolaz ist ein Helm Pflicht."
    ]
   },
   "ideje": {

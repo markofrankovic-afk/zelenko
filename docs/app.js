@@ -3,7 +3,7 @@
 "use strict";
 
 const CONFIG = {
-  verzija:"0.21.1",
+  verzija:"0.22.0",
   paket: "hr.frankovic.zelenko",   // Android paket na Google Playu (nakon prvog objavljivanja se ne može mijenjati)
   karta: "https://markofrankovic-afk.github.io/zelenko/karta/",   // pločice karte za aplikaciju s Playa (nisu u paketu)
   jezik: "hr",
@@ -45,6 +45,8 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
+let PRICE = { qr: {}, price: [] }, PBY = {}, PRICE_ZA = {};
+const PRICE_URL = "https://markofrankovic-afk.github.io/zelenko/p/?";   /* adresa iz QR kodova; kad bude domena, ova ostaje i preusmjerava */
 let T = {}, TOCKE = [], BY = {}, RUTE = [], RBY = {}, KAT = {}, DANAS = {}, PODLOGA = null, SLIKE = {}, PUT = { pecati: [], razine: [] }, INFO = {}, SPEC = { specijaliteti: [], izvori: [] }, LYNX = { cinjenice: [] };
 function t(k, v) { let s = T[k] ?? k; if (v) for (const x in v) s = s.split("{" + x + "}").join(v[x]); return s; }
 /* jezik: izbor u postavkama, inače po jeziku preglednika (hr, bs, sr, sh → hrvatski; de → njemački; ostalo → engleski) */
@@ -272,7 +274,7 @@ function renderNear() {
 document.addEventListener("click", e => {
   const o = e.target.closest("[data-open]"); if (!o) return;
   const id = o.dataset.open;
-  if (id.startsWith("m:")) openMoje(id.slice(2)); else if (RBY[id]) openRuta(id); else if (IBY[id]) openIzlet(id); else if (BY[id]) openTocka(id);
+  if (id.startsWith("p:")) openPrica(id.slice(2)); else if (id.startsWith("m:")) openMoje(id.slice(2)); else if (RBY[id]) openRuta(id); else if (IBY[id]) openIzlet(id); else if (BY[id]) openTocka(id);
 });
 $("#near").addEventListener("click", e => { if (e.target.closest("#nearLoc")) locate(true); });
 function layoutNear() { const h = $("#near").offsetHeight; if (h) document.documentElement.style.setProperty("--near-h", h + "px"); }
@@ -702,6 +704,7 @@ function openTocka(id) {
       <button class="btn" id="tShare" aria-label="${esc(t("podijeli"))}">${ic("share")}</button></div>
     ${p.dolazak ? `<p class="small muted" style="margin:-6px 0 0">${esc(t("vodi_do_" + p.dolazak.naziv))}</p>` : ""}
     <p style="margin:0;font-size:1.06em">${esc(x.opis)}</p>
+    ${pricaKartice(id)}
     ${infoHtml(p)}
     ${lynxZnao(id)}
     ${pecatHtml(p)}
@@ -1065,6 +1068,7 @@ async function renderDanas() {
     <div id="medoBox">${medoSavjet(store.get("gk-wx", null), st, now, sez)}</div>
     <div id="wxBox">${draw(store.get("gk-wx", null))}</div>
     ${sezonaKartica(sez)}
+    ${priceKartica()}
     ${putovnicaKartica()}
     ${zimaDanas(r)}
     <section class="stack" style="gap:8px"><h2>${esc(t("stanje_na_terenu"))}</h2>
@@ -1393,6 +1397,50 @@ function openSezona(sez) {
   gcEv("sezona-" + sez);
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-sezona]"); if (b) openSezona(b.dataset.sezona); });
+
+/* ---------- Goranske priče: priče s podmetača i šindri, besplatne. QR vodi na p/?<oznaka>, a ta stranica na #prica/<id> ---------- */
+function priceKartica() {
+  if (!PRICE.price.length) return "";
+  return `<button class="card stack" id="pSve" style="gap:6px;text-align:left;border-left:6px solid #8A5A2B;padding:14px">
+    <span class="eyebrow">${esc(t("price_eyebrow"))}</span><b style="font-size:1.12em">${esc(t("price_naslov"))}</b>
+    <span class="small" style="color:var(--ink2)">${esc(t("price_uvod", { n: PRICE.price.length }))}</span>
+    <span class="row small" style="gap:6px;color:var(--accent);font-weight:600">${esc(t("price_otvori"))}${ic("chevron")}</span></button>`;
+}
+function pricaKartice(id) {
+  return (PRICE_ZA[id] || []).map(x => { const z = jz(x.tekst); return `<button class="card list-row" data-open="p:${esc(x.id)}" style="align-items:flex-start;padding:12px 14px;border-left:4px solid #8A5A2B">
+    <span class="t"><span class="small muted">${esc(t("price_kartica"))}</span><b>${esc(z.naslov)}</b><span style="color:var(--ink2)">${esc(z.kratko || z.prica.split(". ")[0] + ".")}</span></span>${ic("chevron")}</button>`; }).join("");
+}
+function openPrica(id) {
+  const x = PBY[id]; if (!x) return; const z = jz(x.tekst);
+  const izv = x.izvori.map(s => /^https?:\/\//.test(s) ? `<a href="${esc(s)}" target="_blank" rel="noopener">${esc(s.replace(/^https?:\/\/(www\.)?/, "").split("/")[0])}</a>` : esc(s)).join(" · ");
+  const refs = x.refs.filter(r => BY[r]);
+  openSheet(t("price_naslov"), `<div class="stack">
+    <span class="small" style="color:#8A5A2B;font-weight:600">${esc(t("price_serija_" + x.serija))}</span>
+    <div><h1 style="margin:0">${esc(z.naslov)}</h1><span class="small muted">${esc(z.mjesto)}</span></div>
+    ${z.kratko ? `<p style="margin:0;font-style:italic;background:rgba(138,90,43,.12);padding:12px 14px;border-radius:12px">${esc(z.kratko)}</p>` : ""}
+    ${z.prica.split(/\n+/).map(v => `<p style="margin:0;font-size:1.06em">${esc(v)}</p>`).join("")}
+    ${refs.length ? `<section class="stack" style="gap:4px"><h3>${esc(t("price_mjesta"))}</h3>${refs.map(r => `<button class="list-row" data-open="${r}"><span class="dot" style="background:${boja(BY[r])}"></span><span class="t"><b>${esc(tx(BY[r]).naziv)}</b><span>${esc(katNaziv(BY[r]))}${S.pos ? " · " + fmtDist(hav(S.pos, BY[r])) : ""}</span></span>${ic("chevron")}</button>`).join("")}</section>` : ""}
+    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="pDijeli">${ic("share")}${esc(t("podijeli"))}</button><button class="btn" id="pSve2">${esc(t("price_sve"))}</button></div>
+    <div class="small muted" style="border-top:1px solid var(--line2);padding-top:12px">${esc(t("price_autor", { autor: PRICE.autor }))}${CONFIG.jezik !== "hr" ? " " + esc(t("price_prijevod")) : ""}<br>${esc(t("price_izvori"))}: ${izv}</div>
+  </div>`);
+  $("#pDijeli").onclick = () => {
+    const url = PRICE_URL + x.id, title = z.naslov, nSh = NATIVNO && window.Capacitor.Plugins && window.Capacitor.Plugins.Share;
+    if (nSh) nSh.share({ title, url }).catch(() => {}); else if (navigator.share) navigator.share({ title, url }).catch(() => {}); else copy(title + " " + url);
+  };
+  $("#pSve2").onclick = openPriceSve;
+  gcEv("prica-" + x.id);
+}
+function openPriceSve() {
+  const grupa = s => PRICE.price.filter(x => x.serija === s || x.serija === "oboje");
+  const red = x => `<button class="list-row" data-open="p:${esc(x.id)}" style="align-items:flex-start"><span class="t"><b>${esc(jz(x.tekst).naslov)}</b><span>${esc(jz(x.tekst).mjesto)}</span></span>${ic("chevron")}</button>`;
+  openSheet(t("price_naslov"), `<div class="stack">
+    <h1 style="margin:0">${esc(t("price_naslov"))}</h1><p style="margin:0;color:var(--ink2)">${esc(t("price_opis"))}</p>
+    <section class="stack" style="gap:2px"><h3>${esc(t("price_serija_podmetaci"))}</h3>${grupa("podmetaci").map(red).join("")}</section>
+    <section class="stack" style="gap:2px"><h3>${esc(t("price_serija_sindra"))}</h3>${grupa("sindra").map(red).join("")}</section>
+  </div>`);
+}
+document.addEventListener("click", e => { if (e.target.closest("#pSve")) openPriceSve(); });
+addEventListener("hashchange", () => { const m = location.hash.match(/^#prica\/([\w-]+)/), id = m && (PRICE.qr[m[1]] || m[1]); if (id && PBY[id]) openPrica(id); });
 
 /* ---------- moji izleti (Pro): vlastiti plan dana od spremljenih mjesta ---------- */
 const MI_NACIN = { auto: "svi", pjesice: "planinari", bicikl: "biciklisti" };
@@ -1943,6 +1991,8 @@ async function boot() {
   TOCKE = tocke.tocke; RUTE = rute.rute.concat((hike && hike.rute) || [], (bike && bike.rute) || []);
   IZLETI = (izl && izl.izleti) || []; IZLETI.forEach(i => IBY[i.id] = i);
   SEZONE = (sezD && sezD.sezone) || {};
+  { const pr = await get("data/price.json").catch(() => null);
+    if (pr && pr.price) { PRICE = pr; for (const x of pr.price) { PBY[x.id] = x; for (const r of x.refs) (PRICE_ZA[r] = PRICE_ZA[r] || []).push(x); } } }
   if (CONFIG.jezik !== "hr") {
     (SPEC.specijaliteti || []).forEach(preko); Object.values(INFO).forEach(preko);
     (LYNX.cinjenice || []).forEach(c => { const v = c[CONFIG.jezik] || c.en; if (v) c.tekst = v.tekst; });
@@ -1958,9 +2008,11 @@ async function boot() {
   }
   for (const r of RUTE) RBY[r.id] = r;
   applyI18n(); netStatus(); renderChips(); initMap(); renderNear();
-  const h = location.hash.slice(1); go(["karta", "danas", "gastro", "rute", "moje", "sigurnost"].includes(h) ? h : "karta");
+  const h = location.hash.slice(1), hp = h.match(/^prica\/([\w-]+)/), pid = hp && (PRICE.qr[hp[1]] || hp[1]);
+  go(["karta", "danas", "gastro", "rute", "moje", "sigurnost"].includes(h) ? h : hp ? "danas" : "karta");
+  if (pid && PBY[pid]) setTimeout(() => openPrica(pid), 300);
   gcInit();
-  if (!store.get("gk-pozdrav", false)) setTimeout(openPozdrav, 500);
+  if (!store.get("gk-pozdrav", false) && !hp) setTimeout(openPozdrav, 500);
   if (!PREGLED && !NATIVNO && "serviceWorker" in navigator && location.protocol !== "file:") {
     const imaoSW = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(reg => {

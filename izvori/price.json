@@ -1,0 +1,455 @@
+{
+ "opis": "Goranske priče (podmetači) i Goranska šindra: priče za QR kodove. Hrvatski tekst: Marko Franković; EN/DE: naš prijevod. QR vodi na p/?<id>; 'qr' su dodatne oznake koje vode na istu priču.",
+ "autor": "Marko Franković",
+ "price": [
+  {
+   "id": "pesnik",
+   "serija": "oboje",
+   "refs": [
+    "H21"
+   ],
+   "izvori": [
+    "Ministarstvo kulture – Registar kulturnih dobara (pesniki, 2018.)"
+   ],
+   "tekst": {
+    "hr": {
+     "naslov": "Pesniki",
+     "mjesto": "Crni Lug",
+     "prica": "Crnoluški pesniki jedini su zvončari Gorskog kotara. U vrijeme Pusta mladići u maskama, s krznom i zvonima oko pojasa obilaze kuće uz harmoniku i plešu kolo. Koga uhvate, bace u zrak – to je šicanje – a kad nema snijega, poliju ga vodom. Tako tjeraju zimu i sve loše te najavljuju proljeće. Od 2018. običaj je zaštićeno nematerijalno kulturno dobro.",
+     "kratko": "Na Pust mladići iz Crnog Luga u maskama i sa zvonima obilaze selo. Bukom tjeraju zimu i dozivaju proljeće."
+    },
+    "en": {
+     "naslov": "Pesniki",
+     "mjesto": "Crni Lug",
+     "kratko": "At carnival time, young men from Crni Lug go round the village in masks and bells. With their noise they chase away winter and call in the spring.",
+     "prica": "The pesniki of Crni Lug are the only bell-ringers of Gorski kotar. At carnival time, young men in masks, with fur and bells around their waists, go from house to house to the sound of an accordion and dance the kolo. Anyone they catch gets tossed into the air – this is called šicanje – and when there's no snow, they get a soaking with water instead. This is how they chase away winter and everything bad, and announce the spring. Since 2018 the custom has been a protected intangible cultural heritage."
+    },
+    "de": {
+     "naslov": "Pesniki",
+     "mjesto": "Crni Lug",
+     "kratko": "Zur Fastnacht ziehen junge Männer aus Crni Lug mit Masken und Glocken durchs Dorf. Mit ihrem Lärm vertreiben sie den Winter und rufen den Frühling.",
+     "prica": "Die Pesniki aus Crni Lug sind die einzigen Glockenträger des Gorski kotar. Zur Fastnacht ziehen junge Männer mit Masken, Fell und Glocken um die Hüfte zu Akkordeonklängen von Haus zu Haus und tanzen den Kolo. Wen sie erwischen, werfen sie in die Luft – das nennt man Šicanje –, und wenn kein Schnee liegt, wird er mit Wasser übergossen. So vertreiben sie den Winter und alles Schlechte und kündigen den Frühling an. Seit 2018 ist der Brauch geschütztes immaterielles Kulturerbe."
+    }
+   },
+   "qr": [
+    "pesnik",
+    "crni-lug"
+   ]
+  },
+  {
+   "id": "klepac",
+   "serija": "podmetaci",
+   "refs": [
+    "H59"
+   ],
+   "izvori": [
+    "predaja iz doline Kupe i Čabranke"
+   ],
+   "tekst": {
+    "hr": {
+     "naslov": "Petar Klepac",
+     "mjesto": "dolina Kupe i Čabranke",
+     "prica": "Petar Klepac junak je doline Kupe i Čabranke, na granici Hrvatske i Slovenije. Prema predaji bio je slabašan pastir dok mu nadnaravna sila nije dala snagu da čupa stabla i diže najteže terete. Kad su dolinu napali Turci, potukao ih je i otjerao. Priču čuvaju s obje strane granice, pa ga zovu junakom s dvije domovine; kip mu stoji u Malom Lugu.",
+     "kratko": "Slabašni pastir Petar dobio je čudesnu snagu i čupao stabla iz zemlje. S balvanom u rukama otjerao je neprijatelje iz doline Kupe."
+    },
+    "en": {
+     "naslov": "Petar Klepac",
+     "mjesto": "Kupa and Čabranka valley",
+     "kratko": "Petar, a weak shepherd, was given wondrous strength and pulled trees out of the ground. With a log in his hands he drove the enemy out of the Kupa valley.",
+     "prica": "Petar Klepac is the hero of the Kupa and Čabranka valley, on the border between Croatia and Slovenia. According to legend he was a weak shepherd until a supernatural power gave him the strength to pull up trees and lift the heaviest loads. When the Turks attacked the valley, he beat them and drove them away. The story is kept alive on both sides of the border, so he is called the hero with two homelands; his statue stands in Mali Lug."
+    },
+    "de": {
+     "naslov": "Petar Klepac",
+     "mjesto": "Tal der Kupa und Čabranka",
+     "kratko": "Der schwache Hirte Petar bekam wundersame Kräfte und riss Bäume aus der Erde. Mit einem Baumstamm in den Händen vertrieb er die Feinde aus dem Kupatal.",
+     "prica": "Petar Klepac ist der Held des Tals der Kupa und Čabranka an der Grenze zwischen Kroatien und Slowenien. Der Sage nach war er ein schwacher Hirte, bis ihm eine übernatürliche Kraft die Stärke gab, Bäume auszureißen und die schwersten Lasten zu heben. Als die Türken das Tal angriffen, schlug er sie und jagte sie davon. Die Geschichte lebt auf beiden Seiten der Grenze weiter, darum nennt man ihn den Helden mit zwei Heimaten; seine Statue steht in Mali Lug."
+    }
+   }
+  },
+  {
+   "id": "vrelo",
+   "serija": "podmetaci",
+   "refs": [
+    "C01"
+   ],
+   "izvori": [
+    "TZ Fužine – špilja Vrelo",
+    "https://www.novilist.hr/?p=46692"
+   ],
+   "tekst": {
+    "hr": {
+     "naslov": "Vrelo",
+     "mjesto": "Fužine",
+     "prica": "Kad se 1950-ih kod Fužina gradilo jezero Bajer, radnici su slučajno naišli na ulaz u podzemlje. Tako je otkrivena špilja Vrelo, stara između 3,5 i 4 milijuna godina, s oko 300 metara kanala. Zbog ljepote je zovu „Postojna u malom“, a temperatura u njoj je cijele godine 8 °C. Potpuno je ravna i bez stepenica, pa je mogu posjetiti svi, od najmlađih do najstarijih.",
+     "kratko": "Špilju Vrelo slučajno su otkrili radnici 1950-ih, dok su gradili jezero Bajer. Stara je između 3,5 i 4 milijuna godina."
+    },
+    "en": {
+     "naslov": "Vrelo",
+     "mjesto": "Fužine",
+     "kratko": "Workers found Vrelo cave by chance in the 1950s while building Lake Bajer. It is between 3.5 and 4 million years old.",
+     "prica": "When Lake Bajer was being built near Fužine in the 1950s, workers stumbled on an entrance into the underground. That is how Vrelo cave was discovered: between 3.5 and 4 million years old, with about 300 metres of passages. Its beauty has earned it the name “Postojna in miniature”, and it stays at 8 °C all year round. It is completely level with no steps, so everyone can visit, from the youngest to the oldest."
+    },
+    "de": {
+     "naslov": "Vrelo",
+     "mjesto": "Fužine",
+     "kratko": "Die Höhle Vrelo entdeckten Arbeiter in den 1950er-Jahren zufällig beim Bau des Bajer-Sees. Sie ist zwischen 3,5 und 4 Millionen Jahre alt.",
+     "prica": "Als in den 1950er-Jahren bei Fužine der Bajer-See gebaut wurde, stießen Arbeiter zufällig auf einen Eingang in die Unterwelt. So wurde die Höhle Vrelo entdeckt, zwischen 3,5 und 4 Millionen Jahre alt, mit etwa 300 Metern Gängen. Wegen ihrer Schönheit nennt man sie „Postojna im Kleinen“, und das ganze Jahr über herrschen darin 8 °C. Sie ist völlig eben und ohne Stufen, sodass alle sie besuchen können, von den Kleinsten bis zu den Ältesten."
+    }
+   }
+  },
+  {
+   "id": "malik",
+   "serija": "podmetaci",
+   "refs": [],
+   "izvori": [
+    "hrvatska usmena predaja (malik / tintilinić)"
+   ],
+   "tekst": {
+    "hr": {
+     "naslov": "Malik",
+     "mjesto": "goranske priče",
+     "prica": "U goranskim pričama uz ognjište, uz coprnice, vile i vukodlačiće, živi i malik. U hrvatskoj predaji zovu ga i tintilinić: malen duh s crvenom kapicom koji noću tiho obilazi kuće. Na podmetaču ga srećemo s lampom u ruci, pred kućom s osvijetljenim prozorom.",
+     "kratko": "Malik je malen noćni duh s crvenom kapicom iz starih goranskih priča. Noću tiho obilazi kuće, a o njemu se pričalo uz ognjište."
+    },
+    "en": {
+     "naslov": "Malik",
+     "mjesto": "Gorski kotar tales",
+     "kratko": "The malik is a little night spirit with a red cap from old Gorski kotar tales. At night he quietly visits the houses, and people told stories of him by the hearth.",
+     "prica": "In the tales of Gorski kotar told by the hearth, alongside witches, fairies and little werewolves, lives the malik. In Croatian folklore he is also called tintilinić: a little spirit with a red cap who quietly visits houses at night. On the coaster we meet him with a lantern in his hand, in front of a house with a lit window."
+    },
+    "de": {
+     "naslov": "Malik",
+     "mjesto": "Geschichten aus dem Gorski kotar",
+     "kratko": "Der Malik ist ein kleiner Nachtgeist mit roter Mütze aus alten Geschichten des Gorski kotar. Nachts schleicht er leise um die Häuser, und am Herd erzählte man von ihm.",
+     "prica": "In den Geschichten, die man sich im Gorski kotar am Herd erzählte, lebt neben Hexen, Feen und kleinen Werwölfen auch der Malik. In der kroatischen Überlieferung heißt er auch Tintilinić: ein kleiner Geist mit roter Mütze, der nachts leise die Häuser besucht. Auf dem Untersetzer begegnen wir ihm mit einer Laterne in der Hand vor einem Haus mit erleuchtetem Fenster."
+    }
+   }
+  },
+  {
+   "id": "ris",
+   "serija": "podmetaci",
+   "refs": [
+    "Z01",
+    "P01"
+   ],
+   "izvori": [
+    "NP Risnjak – podrijetlo imena i povratak risa"
+   ],
+   "tekst": {
+    "hr": {
+     "naslov": "Ris",
+     "mjesto": "Risnjak",
+     "prica": "Masiv Risnjak, po kojem je nazvan i nacionalni park, vjerojatno je dobio ime po risu. Postoji i tumačenje da ime dolazi od riječi „risje“, kako se lokalno zove jedna vrsta trave. Ris je s ovog područja bio nestao, a od 1974. ponovno živi u njegovim šumama. Kad je nedavno iz Rumunjske doveden novi ris, lovci i mještani predložili su da se zove Grof ili Furman, po goranskom nazivu za kočijaša.",
+     "kratko": "Risnjak je vjerojatno dobio ime po risu, tajanstvenoj zvijeri goranskih šuma. Od 1974. ris ponovno živi u njegovim šumama."
+    },
+    "en": {
+     "naslov": "Lynx",
+     "mjesto": "Risnjak",
+     "kratko": "Risnjak probably got its name from the lynx (ris), the mysterious beast of the Gorski kotar forests. Since 1974 the lynx has lived in its forests again.",
+     "prica": "The Risnjak massif, which also gave the national park its name, was probably named after the lynx (in Croatian, ris). Another explanation is that the name comes from the word “risje”, the local name for a kind of grass. The lynx had disappeared from the area, but since 1974 it has lived in its forests again. When a new lynx was recently brought from Romania, hunters and locals suggested calling it Grof (Count) or Furman, the Gorski kotar word for a coachman."
+    },
+    "de": {
+     "naslov": "Luchs",
+     "mjesto": "Risnjak",
+     "kratko": "Der Risnjak ist wohl nach dem Luchs (ris) benannt, dem geheimnisvollen Tier der Wälder des Gorski kotar. Seit 1974 lebt der Luchs wieder in seinen Wäldern.",
+     "prica": "Das Risnjak-Massiv, nach dem auch der Nationalpark benannt ist, hat seinen Namen wahrscheinlich vom Luchs (kroatisch ris). Nach einer anderen Deutung stammt der Name vom Wort „risje“, wie man hier eine Grasart nennt. Der Luchs war aus der Gegend verschwunden, doch seit 1974 lebt er wieder in ihren Wäldern. Als vor Kurzem ein neuer Luchs aus Rumänien gebracht wurde, schlugen Jäger und Einheimische die Namen Grof (Graf) oder Furman vor, das Wort des Gorski kotar für Kutscher."
+    }
+   }
+  },
+  {
+   "id": "tajni-prolaz",
+   "serija": "podmetaci",
+   "refs": [
+    "H01",
+    "S11"
+   ],
+   "izvori": [
+    "https://ruta.frankopani.eu/en/loc/dvorac-zrinskih-u-cabru",
+    "usmena svjedočanstva Čabranaca"
+   ],
+   "tekst": {
+    "hr": {
+     "naslov": "Tajni prolaz",
+     "mjesto": "Čabar",
+     "prica": "Kaštel u Čabru podigao je Petar Zrinski u 17. stoljeću. Prema pričama starih mještana, iz prizemlja kaštela vodio je tajni prolaz sve do stijene Tropetar iznad mjesta, gdje je imao izlaz za nuždu. O tunelu ne postoji nikakav zapis, samo svjedočanstva starih Čabranaca. Kažu da su u njemu pronađeni stari komadi oružja, a ulaz je zbog sigurnosti zazidan.",
+     "kratko": "Stari Čabranci pričaju o tajnom prolazu iz kaštela Zrinskih do stijene Tropetar. Zapisa o njemu nema, ali priča živi."
+    },
+    "en": {
+     "naslov": "The secret passage",
+     "mjesto": "Čabar",
+     "kratko": "The old people of Čabar tell of a secret passage from the Zrinski castle to Tropetar rock. There is no record of it, but the story lives on.",
+     "prica": "The castle in Čabar was built by Petar Zrinski in the 17th century. According to the old locals, a secret passage led from the castle's ground floor all the way to Tropetar rock above the town, where he had an emergency exit. There is no written record of the tunnel, only the accounts of old Čabar residents. They say old pieces of weapons were found in it, and the entrance has been walled up for safety."
+    },
+    "de": {
+     "naslov": "Der geheime Gang",
+     "mjesto": "Čabar",
+     "kratko": "Die Alten in Čabar erzählen von einem geheimen Gang vom Schloss der Zrinski bis zum Felsen Tropetar. Aufzeichnungen gibt es keine, doch die Geschichte lebt.",
+     "prica": "Das Schloss in Čabar ließ Petar Zrinski im 17. Jahrhundert errichten. Nach den Erzählungen alter Einheimischer führte aus dem Erdgeschoss ein geheimer Gang bis zum Felsen Tropetar oberhalb des Ortes, wo er einen Notausgang hatte. Über den Tunnel gibt es keine Aufzeichnungen, nur die Berichte alter Einwohner von Čabar. Man sagt, darin seien alte Waffenteile gefunden worden; der Eingang ist aus Sicherheitsgründen zugemauert."
+    }
+   }
+  },
+  {
+   "id": "fuzine",
+   "serija": "sindra",
+   "refs": [
+    "V07"
+   ],
+   "izvori": [
+    "https://www.novilist.hr/?p=46692",
+    "https://gorskikotarbike.com/en/attractions/jezero-bajer/"
+   ],
+   "tekst": {
+    "hr": {
+     "naslov": "Fužine – jezero Bajer",
+     "mjesto": "Fužine",
+     "prica": "Jezero Bajer nije oduvijek bilo ovdje. Nastalo je 1952., kada je dolina rijeke Ličanke pregrađena branom da bi se skupljala voda za hidroelektrane sustava Vinodol. Tijekom gradnje otkrivena je i špilja Vrelo, koja se danas razgledava usred mjesta. Danas je Bajer omiljeno mjesto za šetnju oko jezera, ribolov i vožnju čamcem."
+    },
+    "en": {
+     "naslov": "Fužine – Lake Bajer",
+     "mjesto": "Fužine",
+     "prica": "Lake Bajer hasn't always been here. It was created in 1952, when the valley of the Ličanka river was dammed to collect water for the Vinodol hydroelectric system. During construction, Vrelo cave was also discovered, which you can now visit right in the village. Today Bajer is a favourite place for walks around the lake, fishing and boating."
+    },
+    "de": {
+     "naslov": "Fužine – Bajer-See",
+     "mjesto": "Fužine",
+     "prica": "Den Bajer-See gab es nicht schon immer. Er entstand 1952, als das Tal der Ličanka mit einem Damm abgeriegelt wurde, um Wasser für die Wasserkraftwerke des Vinodol-Systems zu sammeln. Beim Bau wurde auch die Höhle Vrelo entdeckt, die man heute mitten im Ort besichtigen kann. Heute ist der Bajer ein beliebter Ort für Spaziergänge rund um den See, zum Angeln und Bootfahren."
+    }
+   }
+  },
+  {
+   "id": "lokve",
+   "serija": "sindra",
+   "refs": [
+    "V10"
+   ],
+   "izvori": [
+    "https://www.novilist.hr/?p=947767",
+    "https://www.novilist.hr/?p=1044384",
+    "https://www.novilist.hr/?p=386909"
+   ],
+   "tekst": {
+    "hr": {
+     "naslov": "Lokve – Lokvarsko jezero",
+     "mjesto": "Lokve",
+     "prica": "Lokvarsko jezero, najveće u Gorskom kotaru, sagradili su mladi na radnim akcijama između 1952. i 1955. godine – na gradnji brane radilo je više od 20.000 ljudi. Zato se dugo zvalo Omladinsko jezero. Voda iz njega pokreće hidroelektrane, a jezero se otprilike svakih dvadesetak godina prazni radi održavanja brane; tada se po dnu može i prošetati. Uz branu je obnovljena Kuća čuvara brane, danas mjesto susreta i događanja, a sjeverno od jezera počinju vrhovi Risnjaka."
+    },
+    "en": {
+     "naslov": "Lokve – Lake Lokve",
+     "mjesto": "Lokve",
+     "prica": "Lake Lokve, the largest in Gorski kotar, was built by young volunteers on work brigades between 1952 and 1955 – more than 20,000 people worked on the dam. That is why it was long called the Youth Lake. Its water drives hydroelectric plants, and roughly every twenty years the lake is drained for dam maintenance; then you can even walk across its bed. The restored Dam Keeper's House by the dam is now a place for meetings and events, and north of the lake the peaks of Risnjak begin."
+    },
+    "de": {
+     "naslov": "Lokve – Lokvarsko-See",
+     "mjesto": "Lokve",
+     "prica": "Der Lokvarsko-See, der größte im Gorski kotar, wurde zwischen 1952 und 1955 von jungen Freiwilligen in Arbeitseinsätzen gebaut – am Damm arbeiteten mehr als 20.000 Menschen. Deshalb hieß er lange Jugendsee. Sein Wasser treibt Wasserkraftwerke an, und etwa alle zwanzig Jahre wird der See zur Wartung des Damms abgelassen; dann kann man sogar über seinen Grund spazieren. Am Damm steht das renovierte Haus des Dammwärters, heute ein Ort für Treffen und Veranstaltungen, und nördlich des Sees beginnen die Gipfel des Risnjak."
+    }
+   }
+  },
+  {
+   "id": "delnice",
+   "serija": "sindra",
+   "refs": [
+    "H09"
+   ],
+   "izvori": [
+    "https://gkka.hr/wp-content/uploads/2025/08/Od-Karlovca-do-mora-putevima-starih-cesta.pdf",
+    "https://www.geotech.hr/en/the-louisiana-from-the-most-important-road-in-history-to-a-tourist-attraction/",
+    "https://www.wikiwand.com/en/articles/Lujzijana"
+   ],
+   "tekst": {
+    "hr": {
+     "naslov": "Delnice – Lujzijana",
+     "mjesto": "Delnice",
+     "prica": "Kroz Delnice prolazi Lujzijana, cesta od Rijeke do Karlovca sagrađena između 1803. i 1811. godine. Trasu je osmislio barun Filip Vukasović, koji je umro prije završetka gradnje. Široka oko osam metara i bez strmih uspona, bila je najkraća i jedna od najmodernijih cesta u Monarhiji. Uz nju su nicala svratišta, stanice za izmjenu konja i gostionice, a Delnice su postale važna postaja na putu kočija od mora prema unutrašnjosti."
+    },
+    "en": {
+     "naslov": "Delnice – the Louisiana Road",
+     "mjesto": "Delnice",
+     "prica": "The Lujzijana (Louisiana Road), built between 1803 and 1811 from Rijeka to Karlovac, runs through Delnice. Its route was designed by Baron Filip Vukasović, who died before it was finished. About eight metres wide and without steep climbs, it was the shortest and one of the most modern roads in the Monarchy. Inns, horse-changing stations and taverns sprang up along it, and Delnice became an important stop for coaches travelling from the sea inland."
+    },
+    "de": {
+     "naslov": "Delnice – Louisenstraße",
+     "mjesto": "Delnice",
+     "prica": "Durch Delnice führt die Lujzijana (Louisenstraße), die zwischen 1803 und 1811 von Rijeka nach Karlovac gebaut wurde. Die Trasse plante Baron Filip Vukasović, der vor der Fertigstellung starb. Etwa acht Meter breit und ohne steile Anstiege, war sie die kürzeste und eine der modernsten Straßen der Monarchie. Entlang der Straße entstanden Herbergen, Pferdewechselstationen und Gasthäuser, und Delnice wurde zu einer wichtigen Station für die Kutschen vom Meer ins Landesinnere."
+    }
+   }
+  },
+  {
+   "id": "cabar",
+   "serija": "sindra",
+   "refs": [
+    "H01",
+    "H17"
+   ],
+   "izvori": [
+    "https://www.novilist.hr/?p=356820",
+    "https://en.wikipedia.org/wiki/Petar_Zrinski",
+    "https://gorskikotar.hr/en/dvorci-frankopana/"
+   ],
+   "tekst": {
+    "hr": {
+     "naslov": "Čabar – kaštel Zrinskih",
+     "mjesto": "Čabar",
+     "prica": "Kad je u čabarskom kraju pronađena željezna ruda, Petar Zrinski je u samo devet godina sagradio kaštel, kovačnice i smještaj za rudare, a radovi su dovršeni 1651. godine. Bili su to prvi veći pogoni za preradu željeza u Hrvatskoj; kovano oruđe izvozilo se preko luke u Bakru. Kaštel i danas stoji u središtu grada: u njemu su zavičajna zbirka, galerija slikara Vilima Svečnjaka i interpretacijski centar Putovima Frankopana. Uz njega se veže i priča o tajnom prolazu do stijene Tropetar."
+    },
+    "en": {
+     "naslov": "Čabar – the Zrinski castle",
+     "mjesto": "Čabar",
+     "prica": "When iron ore was found around Čabar, Petar Zrinski built a castle, forges and housing for miners in just nine years; the work was completed in 1651. These were the first large ironworks in Croatia, and wrought tools were exported through the port of Bakar. The castle still stands in the centre of town: it houses a local history collection, a gallery of the painter Vilim Svečnjak and the Frankopan Routes interpretation centre. The story of the secret passage to Tropetar rock is also linked to it."
+    },
+    "de": {
+     "naslov": "Čabar – Schloss der Zrinski",
+     "mjesto": "Čabar",
+     "prica": "Als in der Gegend um Čabar Eisenerz gefunden wurde, baute Petar Zrinski in nur neun Jahren ein Schloss, Schmieden und Unterkünfte für die Bergleute; 1651 waren die Arbeiten abgeschlossen. Es waren die ersten größeren Eisenhütten Kroatiens, und geschmiedetes Werkzeug wurde über den Hafen von Bakar ausgeführt. Das Schloss steht noch heute im Ortszentrum: Es beherbergt eine Heimatsammlung, eine Galerie des Malers Vilim Svečnjak und das Interpretationszentrum „Auf den Wegen der Frankopanen“. Mit ihm ist auch die Geschichte vom geheimen Gang zum Felsen Tropetar verbunden."
+    }
+   }
+  },
+  {
+   "id": "brod-na-kupi",
+   "serija": "sindra",
+   "refs": [
+    "H02",
+    "V04"
+   ],
+   "izvori": [
+    "https://ruta.frankopani.eu/en/loc/kastel-zrinskih-brod-na-kupi",
+    "https://gorskikotar.hr/en/dvorci-frankopana/",
+    "https://www.novilist.hr/?p=566889"
+   ],
+   "tekst": {
+    "hr": {
+     "naslov": "Brod na Kupi – rijeka Kupa",
+     "mjesto": "Brod na Kupi",
+     "prica": "Brod na Kupi leži u dolini gornje Kupe, rijeke koja ovdje čini granicu sa Slovenijom. Frankopani su uz rijeku u 15. stoljeću imali drveni kaštel, a Petar Zrinski je na tom mjestu 1651. podigao kameni kaštel. Danas u njemu Prirodoslovni muzej Rijeka ima postav „Divljina s pogledom na more“, uz interpretacijski centar Putovima Frankopana. Kupa je čista i hladna, a njezin izvor nalazi se u Nacionalnom parku Risnjak."
+    },
+    "en": {
+     "naslov": "Brod na Kupi – the Kupa river",
+     "mjesto": "Brod na Kupi",
+     "prica": "Brod na Kupi lies in the valley of the upper Kupa, the river that forms the border with Slovenia here. In the 15th century the Frankopans had a wooden fort by the river, and in 1651 Petar Zrinski built a stone castle on the same spot. Today it houses the Rijeka Natural History Museum's exhibition “Wilderness with a sea view” and the Frankopan Routes interpretation centre. The Kupa is clean and cold, and its source lies in Risnjak National Park."
+    },
+    "de": {
+     "naslov": "Brod na Kupi – die Kupa",
+     "mjesto": "Brod na Kupi",
+     "prica": "Brod na Kupi liegt im Tal der oberen Kupa, die hier die Grenze zu Slowenien bildet. Im 15. Jahrhundert hatten die Frankopanen am Fluss eine hölzerne Burg, und 1651 errichtete Petar Zrinski an derselben Stelle ein steinernes Schloss. Heute zeigt dort das Naturkundemuseum Rijeka die Ausstellung „Wildnis mit Meerblick“, dazu kommt das Interpretationszentrum „Auf den Wegen der Frankopanen“. Die Kupa ist sauber und kalt, ihre Quelle liegt im Nationalpark Risnjak."
+    }
+   }
+  },
+  {
+   "id": "skrad",
+   "serija": "sindra",
+   "refs": [
+    "V11",
+    "Z03",
+    "H08"
+   ],
+   "izvori": [
+    "https://dnevnik.hr/putovanja/smaragdna-carolija-u-skradu.html",
+    "https://www.360cities.net/image/zeleni-vir-4",
+    "https://showcaves.com/english/hr/gorges/VrazjiProlaz.html"
+   ],
+   "tekst": {
+    "hr": {
+     "naslov": "Skrad – Zeleni vir",
+     "mjesto": "Skrad",
+     "prica": "Zeleni vir snažan je izvor na dnu špilje, ispod visoke stijene niz koju se ruši slap od oko 70 metara. Kao izletište spominje se već 1884., a 1921. ispod njega je sagrađena hidroelektrana Zeleni vir, prva u Gorskom kotaru, koja i danas radi. Područje je od 1962. zaštićeni geomorfološki rezervat. Do vira vodi nekoliko staza iz Skrada; prije polaska provjerite koje su otvorene."
+    },
+    "en": {
+     "naslov": "Skrad – Zeleni vir",
+     "mjesto": "Skrad",
+     "prica": "Zeleni vir is a powerful spring at the bottom of a cave, beneath a high cliff down which a waterfall of about 70 metres plunges. It was already mentioned as an excursion spot in 1884, and in 1921 the Zeleni vir hydroelectric plant was built below it – the first in Gorski kotar, and it still runs today. Since 1962 the area has been a protected geomorphological reserve. Several trails lead from Skrad to the spring; before setting off, check which ones are open."
+    },
+    "de": {
+     "naslov": "Skrad – Zeleni vir",
+     "mjesto": "Skrad",
+     "prica": "Zeleni vir ist eine kräftige Quelle am Grund einer Höhle, unter einer hohen Felswand, über die ein etwa 70 Meter hoher Wasserfall stürzt. Als Ausflugsziel wird er schon 1884 erwähnt, und 1921 wurde unterhalb das Wasserkraftwerk Zeleni vir gebaut – das erste im Gorski kotar, das bis heute in Betrieb ist. Seit 1962 ist das Gebiet ein geschütztes geomorphologisches Reservat. Mehrere Wege führen von Skrad zur Quelle; prüfe vor dem Aufbruch, welche geöffnet sind."
+    }
+   }
+  },
+  {
+   "id": "vrbovsko",
+   "serija": "sindra",
+   "refs": [
+    "Z04"
+   ],
+   "izvori": [
+    "https://ju-priroda.hr/en/protected-nature-areas/kamacnik/",
+    "https://gorskikotarbike.com/en/attractions/kanjon-kamacnik/"
+   ],
+   "tekst": {
+    "hr": {
+     "naslov": "Vrbovsko – kanjon Kamačnik",
+     "mjesto": "Vrbovsko",
+     "prica": "Kamačnik je gorski potok dug samo 3,2 kilometra, ali je u vapnencu iz doba jure usjekao kanjon pun slapića, virova i zelenila. Izvire ispod stijena i ulijeva se u Dobru kod željezničke stanice Vrbovsko. Od 2002. zaštićeni je krajolik, a uz potok vodi šetnica s drvenim mostićima, pogodna i za obitelji s djecom."
+    },
+    "en": {
+     "naslov": "Vrbovsko – Kamačnik canyon",
+     "mjesto": "Vrbovsko",
+     "prica": "Kamačnik is a mountain stream only 3.2 kilometres long, yet it has cut a canyon full of small waterfalls, pools and greenery into Jurassic limestone. It rises beneath the rocks and flows into the Dobra by Vrbovsko railway station. It has been a protected landscape since 2002, and a path with little wooden bridges follows the stream, suitable for families with children."
+    },
+    "de": {
+     "naslov": "Vrbovsko – Kamačnik-Schlucht",
+     "mjesto": "Vrbovsko",
+     "prica": "Der Kamačnik ist ein nur 3,2 Kilometer langer Bergbach, der sich doch eine Schlucht voller kleiner Wasserfälle, Gumpen und Grün in den Kalkstein aus der Jurazeit gegraben hat. Er entspringt unter den Felsen und mündet beim Bahnhof Vrbovsko in die Dobra. Seit 2002 ist er geschützte Landschaft, und am Bach entlang führt ein Weg mit kleinen Holzbrücken, gut geeignet auch für Familien mit Kindern."
+    }
+   }
+  },
+  {
+   "id": "mrkopalj",
+   "serija": "sindra",
+   "refs": [
+    "P07"
+   ],
+   "izvori": [
+    "https://www.novilist.hr/?p=130043",
+    "https://www.hike.uno/mountain/bijele_stijene/33/2588",
+    "https://www.hr/croatia/nature/reserves"
+   ],
+   "tekst": {
+    "hr": {
+     "naslov": "Mrkopalj – Bijele stijene",
+     "mjesto": "Mrkopalj",
+     "prica": "Jugoistočno od Mrkoplja, usred Velike Kapele, iz bukovo-jelove šume dižu se bijele vapnenačke kule i stijene čudnih oblika. Bijele i Samarske stijene strogi su rezervat od 1985. i, uz Hajdučke i Rožanske kukove na Velebitu, jedini strogi rezervati u Hrvatskoj – mjesta gdje je priroda gotovo netaknuta. Do njih se ide samo označenim stazama, a uspon nije lagana šetnja: treba dobra obuća, voda i kondicija."
+    },
+    "en": {
+     "naslov": "Mrkopalj – Bijele stijene",
+     "mjesto": "Mrkopalj",
+     "prica": "South-east of Mrkopalj, in the middle of Velika Kapela, white limestone towers and strangely shaped rocks rise out of the beech and fir forest. Bijele and Samarske stijene have been a strict reserve since 1985 and, together with Hajdučki and Rožanski kukovi on Velebit, are the only strict reserves in Croatia – places where nature is almost untouched. You may go there only on waymarked trails, and the climb is no easy stroll: you need good footwear, water and stamina."
+    },
+    "de": {
+     "naslov": "Mrkopalj – Bijele stijene",
+     "mjesto": "Mrkopalj",
+     "prica": "Südöstlich von Mrkopalj, mitten in der Velika Kapela, ragen aus dem Buchen-Tannen-Wald weiße Kalktürme und seltsam geformte Felsen empor. Die Bijele und Samarske stijene sind seit 1985 ein strenges Naturreservat und neben den Hajdučki und Rožanski kukovi im Velebit die einzigen strengen Reservate Kroatiens – Orte, an denen die Natur fast unberührt ist. Man darf nur auf markierten Wegen dorthin, und der Aufstieg ist kein leichter Spaziergang: Gute Schuhe, Wasser und Kondition sind nötig."
+    }
+   }
+  },
+  {
+   "id": "ravna-gora",
+   "serija": "sindra",
+   "refs": [
+    "S12"
+   ],
+   "izvori": [
+    "https://www.tasteofadriatic.com/post/2016-11-04-fruits-of-the-mountains",
+    "https://www.novilist.hr/rijeka-regija/gorski-kotar/proljece-u-ravnoj-gori-od-frankopana-preko-kaubojskih-vratolomija-do-slasnih-borovnica/",
+    "https://www.plodovigorja-gk.hr/en/"
+   ],
+   "tekst": {
+    "hr": {
+     "naslov": "Ravna Gora – borovnice",
+     "mjesto": "Ravna Gora",
+     "prica": "Šumska borovnica gotovo je simbol Ravne Gore – u mjesnom govoru zovu je „barunica“. Ljeti se u Ravnoj Gori održava manifestacija u znaku borovnica, sa sajmom domaćih proizvoda, kušanjem i štrudlom od borovnica. Udruga Plodovi gorja čuva znanje o šumskim plodovima i ljekovitom bilju, a poučna staza Plodovi gorja na Suhom vrhu počinje nedaleko od središta mjesta."
+    },
+    "en": {
+     "naslov": "Ravna Gora – blueberries",
+     "mjesto": "Ravna Gora",
+     "prica": "The wild blueberry is almost a symbol of Ravna Gora – in the local dialect it's called “barunica”. Each summer Ravna Gora holds a blueberry festival, with a fair of local produce, tastings and blueberry strudel. The Plodovi gorja (Fruits of the Mountains) association keeps alive the knowledge of forest fruits and medicinal herbs, and the Plodovi gorja educational trail on Suhi vrh starts not far from the centre."
+    },
+    "de": {
+     "naslov": "Ravna Gora – Heidelbeeren",
+     "mjesto": "Ravna Gora",
+     "prica": "Die wilde Heidelbeere ist fast ein Symbol von Ravna Gora – in der örtlichen Mundart heißt sie „barunica“. Jeden Sommer feiert Ravna Gora ein Heidelbeerfest mit einem Markt für heimische Produkte, Verkostungen und Heidelbeerstrudel. Der Verein Plodovi gorja (Früchte der Berge) bewahrt das Wissen über Waldfrüchte und Heilkräuter, und der Lehrpfad Plodovi gorja auf dem Suhi vrh beginnt nicht weit vom Ortszentrum."
+    }
+   }
+  }
+ ]
+}

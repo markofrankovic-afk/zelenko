@@ -166,6 +166,7 @@ T = [
 ("W06","zima","skijaliste","Skijalište Petehovac, Delnice","Skijalište s vučnicom na Petehovcu iznad Delnica, uz planinski centar; radi kad ima dovoljno snijega. Uz njega je i sanjkalište.",None,"",45.38196,14.82105,""),
 ("S10","staza","poucna","Staza predatora, Tršće","Kružna poučna staza od oko 1,7 km (oko 1 h hoda) s modelima vuka, risa, medvjeda, jelena, srne, lisice, divlje svinje i tetrijeba u prirodnoj veličini, uz ploče o svakoj životinji.",None,"",45.5664,14.62981,"Položaj: selo Tršće (OSM); polazište staze provjeriti."),
 ("H58","bastina","tehnicka","Vicićev most, Lič","Most s početka 20. stoljeća na Vicićevoj cesti preko potoka Ličanke, koja je vodila od Liča do Bukove Kose na Ličkom polju. Bio je drven, na kamenim gredama, čiji se ostaci i danas vide. Uz most je uređeno izletište.",None,"",45.278174,14.729034,""),
+("H59","bastina","spomen","Kip Petra Klepca, Mali Lug","Kip Petra Klepca, junaka iz predaje doline Kupe i Čabranke: slabašni pastir koji je dobio divovsku snagu i otjerao Turke.",None,"",45.53219,14.65574,""),
 ("E08","izlet","zanimljivost","Planinski vrt osjetila, Belo Selo","Prvi tematski vrt u Gorskom kotaru, uređen kao stari goranski vrt uz Karolinsku cestu. Ploče govore o šumskim i vrtnim bobicama, planinskom cvijeću, ljekovitom bilju i starim sortama voća i povrća; uz obilazak se kušaju domaći likeri, džemovi i sokovi.",None,"",45.325762,14.739685,""),
 ("E09","izlet","zanimljivost","OPG i izletište Zeleni san, Lič","Obiteljsko gospodarstvo kod Liča s domaćim i egzotičnim životinjama: mini koze i svinje, magarci, poniji, lame, alpake, nandui i ara papige. Uz to vrt s ribnjakom i rijetkim biljkama te domaći sokovi i džem od aronije.",None,"",45.281783,14.725333,""),
 # ---------------- s fotki autora (studeni 2026.): položaj iz GPS-a fotke ili iz OSM-a ----------------
@@ -197,7 +198,7 @@ KOORD_OSM = {"H05": "w333577471", "H45": "w379649181", "H46": "w685050686", "H47
              "H49": "w433249369", "E01": "w1534944649", "E03": "n13022902160", "E04": "n12085008012",
              "H55": "n12196525173", "V13": "n8548606710", "P16": "w279916858", "E05": "w321348201",
              "W03": "w1384444362", "W05": "w664670006", "W06": "w228996245",
-             "E12": "n6521108748", "E13": "w228151222"}
+             "E12": "n6521108748", "E13": "w228151222", "H59": "n3286841309"}
 # približne koordinate: (pouzdanost, odakle je točka) – objekt je u tom mjestu ili na toj adresi, točan položaj provjeriti
 KOORD_PRIBLIZNO = {
     "H50": ("S", "OpenStreetMap – središte mjesta Mrkopalj"), "H51": ("S", "OpenStreetMap – središte mjesta Brod Moravice"),

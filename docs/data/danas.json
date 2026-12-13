@@ -1,6 +1,26 @@
 {
  "stanje": [
   {
+   "id": "zeleni-vir",
+   "razina": "upozorenje",
+   "provjereno": "2026-12-13",
+   "ref": "V11",
+   "tekst": {
+    "hr": {
+     "naslov": "Zeleni vir i Vražji prolaz: zatvoreno preko zime",
+     "opis": "Izletište ne radi do proljeća; datum otvaranja objavljuje zelenivir.com.hr. Kad radi, do ulaza se ide pješice jer je cesta zatvorena za aute, a za Vražji prolaz obavezna je kaciga."
+    },
+    "en": {
+     "naslov": "Zeleni vir and Vražji prolaz: closed for the winter",
+     "opis": "The site is closed until spring; zelenivir.com.hr announces the opening date. When it's open, you walk to the entrance because the road is closed to cars, and a helmet is required for Vražji prolaz."
+    },
+    "de": {
+     "naslov": "Zeleni vir und Vražji prolaz: im Winter geschlossen",
+     "opis": "Das Ausflugsziel ist bis zum Frühjahr geschlossen; den Öffnungstermin gibt zelenivir.com.hr bekannt. Wenn geöffnet ist, geht man zu Fuß zum Eingang, weil die Straße für Autos gesperrt ist, und für den Vražji prolaz ist ein Helm Pflicht."
+    }
+   }
+  },
+  {
    "id": "cesta-jasenak",
    "razina": "upozorenje",
    "provjereno": "2026-10-23",

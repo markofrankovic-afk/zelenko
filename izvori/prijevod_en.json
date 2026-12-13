@@ -556,6 +556,10 @@
   "E14": [
    "Boat on Lake Lepenica",
    "A small boat that takes visitors around Lake Lepenica. The landing is on the shore by the Lepenice Lake bar. Check that it's running before you go."
+  ],
+  "H59": [
+   "Petar Klepac statue, Mali Lug",
+   "Statue of Petar Klepac, the hero of the Kupa and Čabranka valley legends: a weak shepherd who was given giant strength and drove out the Turks."
   ]
  },
  "rute": {
@@ -912,6 +916,10 @@
    "lov": [
     "Hunting season",
     "In the forest, wear something brightly coloured and stay on waymarked trails."
+   ],
+   "zeleni-vir": [
+    "Zeleni vir and Vražji prolaz: closed for the winter",
+    "The site is closed until spring; zelenivir.com.hr announces the opening date. When it's open, you walk to the entrance because the road is closed to cars, and a helmet is required for Vražji prolaz."
    ]
   },
   "ideje": {
