@@ -50,6 +50,7 @@ const T = {
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 let oznaka = (new URLSearchParams(location.search).get("id") || decodeURIComponent(location.search.slice(1).split("&")[0] || "")).toLowerCase().trim();
 let J = "hr", D = null;
+let NOVI = false;   /* ima li uz ovu stranicu i Zelenko s pričama (0.22+) te preuzmi.html; dok je na webu starija verzija, gumbi se prilagode */
 try { J = localStorage.getItem("gk-p-jezik") || ""; } catch (e) {}
 if (!T[J]) { const pj = (navigator.languages || [navigator.language || "hr"]).map(x => x.slice(0, 2).toLowerCase()); J = pj.find(x => ["hr", "bs", "sr"].includes(x)) ? "hr" : pj.find(x => x === "de" || x === "en") || "en"; }
 const tx = p => p.tekst[J] || p.tekst.hr;
@@ -68,7 +69,7 @@ function crtaj() {
     <h1>${esc(x.naslov)}</h1><p class="mjesto">${esc(x.mjesto)}</p>
     ${x.kratko ? `<p class="kratko">${esc(x.kratko)}</p>` : ""}
     ${x.prica.split(/\n+/).map(s => `<p class="prica">${esc(s)}</p>`).join("")}
-    <div class="gumbi"><a class="btn glavni" href="../#prica/${esc(p.id)}">${esc(p.refs.length ? L.zelenko : L.otvori)}</a><a class="btn drugi" href="../preuzmi.html">${esc(L.preuzmi)}</a></div>
+    <div class="gumbi"><a class="btn glavni" href="../#prica/${esc(p.id)}">${esc(p.refs.length && NOVI ? L.zelenko : L.otvori)}</a>${NOVI ? `<a class="btn drugi" href="../preuzmi.html">${esc(L.preuzmi)}</a>` : ""}</div>
     <div class="izvori">${esc(L.autor)}: ${esc(D.autor)}${J !== "hr" ? ", " + esc(L.prijevod) : ""}<br>${esc(L.izvori)}: ${izv}</div>
     ${sve}`;
 }
@@ -81,6 +82,7 @@ document.getElementById("m").addEventListener("click", e => {   /* priče s popi
 });
 addEventListener("popstate", () => { oznaka = location.search.slice(1).toLowerCase(); crtaj(); });
 crtaj();
+fetch("../preuzmi.html", { method: "HEAD" }).then(r => r.ok, () => false).then(ok => { if (ok) { NOVI = true; if (D) crtaj(); } });
 fetch("../data/price.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => { D = d; crtaj(); })
   .catch(() => { document.getElementById("m").innerHTML = `<p class="nema">${esc(T[J].greska)}</p>`; });
 </script>

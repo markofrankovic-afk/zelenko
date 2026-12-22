@@ -63,7 +63,11 @@
 "web": "http://www.breza-rg.hr/english/index.html",
 "osm": "n3079057622",
 "partner": false,
-"i_spavanje": true
+"i_spavanje": true,
+"radno_vrijeme": "Mo-Su 08:00-22:00",
+"rv_url": "https://gorskikotar.hr/en/bistro-breza/",
+"rv_provjereno": "2026-12-22",
+"telefon": "+385 51 818 317"
 },
 {
 "id": "Uw445999066",
@@ -88,7 +92,11 @@
 "mjesto": "Delnice",
 "osm": "n12040682073",
 "partner": false,
-"okusi_tradicije": true
+"okusi_tradicije": true,
+"radno_vrijeme": "Mo-Sa 07:00-20:00; Su off",
+"rv_url": "https://gorskikotar.hr/en/bistro-lucice/",
+"rv_provjereno": "2026-12-22",
+"telefon": "+385 51 606 600"
 },
 {
 "id": "Un11077598577",
@@ -99,7 +107,11 @@
 "lon": 14.800178,
 "osm": "n11077598577",
 "partner": false,
-"okusi_tradicije": true
+"okusi_tradicije": true,
+"radno_vrijeme": "Mo off; Tu-Fr 08:00-22:00; Sa 09:00-23:00; Su 11:00-22:00",
+"rv_url": "https://gorskikotar.hr/en/bistro-tron/",
+"rv_provjereno": "2026-12-22",
+"telefon": "+385 51 508 284"
 },
 {
 "id": "Un332074206",
@@ -332,10 +344,12 @@
 "naziv": "Eva",
 "lat": 45.366211,
 "lon": 14.713684,
-"radno_vrijeme": "We-Sa 12:00-22:00; Su 12:00-21:00; Mo,Tu off",
+"radno_vrijeme": "Mo off; Tu-Th 12:00-21:00; Fr,Sa 12:00-22:00; Su 12:00-21:00",
 "osm": "n7692590085",
 "partner": false,
-"okusi_tradicije": true
+"okusi_tradicije": true,
+"rv_url": "https://gorskikotar.hr/en/restoran-eva/",
+"rv_provjereno": "2026-12-22"
 },
 {
 "id": "Un11918660078",
@@ -361,7 +375,11 @@
 "adresa": "46A",
 "mjesto": "Vrata",
 "osm": "n7947940753",
-"partner": false
+"partner": false,
+"radno_vrijeme": "Mo off; Tu-Su 07:00-23:00",
+"rv_url": "https://gorskikotar.hr/en/pizzeria-furman/",
+"rv_provjereno": "2026-12-22",
+"telefon": "+385 95 454 5454"
 },
 {
 "id": "Un3194681990",
@@ -371,7 +389,10 @@
 "lat": 45.356853,
 "lon": 14.764879,
 "osm": "n3194681990",
-"partner": false
+"partner": false,
+"radno_vrijeme": "Mo-Fr off; Sa,Su 10:00-19:00",
+"rv_url": "https://gorskikotar.hr/en/restoran-golubinjak/",
+"rv_provjereno": "2026-12-22"
 },
 {
 "id": "Un4310770346",
@@ -382,7 +403,10 @@
 "lon": 14.796953,
 "web": "http://www.hotel-risnjak.hr/goranska_kuca.asp",
 "osm": "n4310770346",
-"partner": false
+"partner": false,
+"radno_vrijeme": "Mo-Su 11:00-22:00",
+"rv_url": "https://gorskikotar.hr/en/hotel-risnjak-restoran-goranska-kuca/",
+"rv_provjereno": "2026-12-22"
 },
 {
 "id": "Un9951124875",
@@ -422,7 +446,11 @@
 "mjesto": "Delnice",
 "osm": "n12552319041",
 "partner": false,
-"okusi_tradicije": true
+"okusi_tradicije": true,
+"radno_vrijeme": "Mo off; Tu-Fr 10:00-17:00; Sa,Su 10:00-20:00",
+"rv_url": "https://gorskikotar.hr/en/kauzlaricevi-dvori/",
+"rv_provjereno": "2026-12-22",
+"telefon": "+385 51 831 260"
 },
 {
 "id": "Un3572261096",
@@ -445,7 +473,11 @@
 "osm": "n1305138346",
 "partner": false,
 "i_spavanje": true,
-"okusi_tradicije": true
+"okusi_tradicije": true,
+"radno_vrijeme": "Mo-Su 12:00-22:00",
+"rv_url": "https://www.voltafuzine.hr/en",
+"rv_provjereno": "2026-12-22",
+"telefon": "+385 51 830 030"
 },
 {
 "id": "Un12196463564",
@@ -484,14 +516,16 @@
 "naziv": "Mali Raj",
 "lat": 45.423589,
 "lon": 15.221485,
-"radno_vrijeme": "Mo-Su 08:00-23:00",
+"radno_vrijeme": "Mo-Su 12:00-21:00",
 "telefon": "+385 51870202",
 "web": "https://www.maliraj-zdihovo.hr",
 "adresa": "Zdihovo 10",
 "mjesto": "Zdihovo",
 "osm": "n3374483954",
 "partner": false,
-"okusi_tradicije": true
+"okusi_tradicije": true,
+"rv_url": "https://gorskikotar.hr/en/buffet-mali-raj/",
+"rv_provjereno": "2026-12-22"
 },
 {
 "id": "Un3666738766",
@@ -562,11 +596,13 @@
 "naziv": "Pansion Lovački",
 "lat": 45.395356,
 "lon": 14.795149,
-"radno_vrijeme": "7:00-22:00",
+"radno_vrijeme": "Mo-Su 07:00-22:00",
 "telefon": "+38551812440",
 "web": "http://www.lovacki.com/restoran/default.html",
 "osm": "n4311097282",
-"partner": false
+"partner": false,
+"rv_url": "https://gorskikotar.hr/en/pansion-lovacki-2/",
+"rv_provjereno": "2026-12-22"
 },
 {
 "id": "Un1568177942",
@@ -588,7 +624,11 @@
 "kuhinja": "kebab;pizza",
 "adresa": "Ulica Franje Supila 48",
 "osm": "n12196495070",
-"partner": false
+"partner": false,
+"radno_vrijeme": "Mo-Fr 10:00-22:00; Sa 10:00-23:00; Su 15:00-22:00",
+"rv_url": "https://gorskikotar.hr/en/pizzeria-tvitic/",
+"rv_provjereno": "2026-12-22",
+"telefon": "+385 51 811 064"
 },
 {
 "id": "Un1376858376",
@@ -605,7 +645,10 @@
 "osm": "n1376858376",
 "partner": false,
 "i_spavanje": true,
-"okusi_tradicije": true
+"okusi_tradicije": true,
+"radno_vrijeme": "Mo-Su 10:00-22:00",
+"rv_url": "https://gorskikotar.hr/en/planinarski-centar-petehovac/",
+"rv_provjereno": "2026-12-22"
 },
 {
 "id": "Un10901109959",
@@ -634,12 +677,14 @@
 "naziv": "Restoran Kamačnik",
 "lat": 45.367438,
 "lon": 15.07213,
-"radno_vrijeme": "Mo-Su 09:00-22:00",
+"radno_vrijeme": "Mo-Fr 09:00-20:00; Sa,Su 09:00-21:00",
 "adresa": "Željeznička 8",
 "mjesto": "Vrbovsko",
 "osm": "n2885424499",
 "partner": false,
-"okusi_tradicije": true
+"okusi_tradicije": true,
+"rv_url": "https://gorskikotar.hr/en/bistro-kamacnik/",
+"rv_provjereno": "2026-12-22"
 },
 {
 "id": "Un12059271493",
@@ -651,7 +696,10 @@
 "kuhinja": "regional;palačinke;štrudal;savijača",
 "mjesto": "Klanac",
 "osm": "n12059271493",
-"partner": false
+"partner": false,
+"radno_vrijeme": "Mo-Su 08:00-23:00",
+"rv_url": "https://gorskikotar.hr/en/mirni-kut/",
+"rv_provjereno": "2026-12-22"
 },
 {
 "id": "Uw1199974049",
@@ -661,7 +709,11 @@
 "lat": 45.421479,
 "lon": 15.202788,
 "osm": "w1199974049",
-"partner": false
+"partner": false,
+"radno_vrijeme": "Mo-Su 10:00-21:00",
+"rv_url": "https://gorskikotar.hr/en/restoran-rim/",
+"rv_provjereno": "2026-12-22",
+"telefon": "+385 51 870 335"
 },
 {
 "id": "Un6574425784",
@@ -673,7 +725,10 @@
 "telefon": "051 812 662",
 "kuhinja": "pizza;local",
 "osm": "n6574425784",
-"partner": false
+"partner": false,
+"radno_vrijeme": "Mo-Su 07:00-22:00",
+"rv_url": "https://gorskikotar.hr/en/pizzeria-scorpion/",
+"rv_provjereno": "2026-12-22"
 },
 {
 "id": "Un6911724136",
@@ -1400,7 +1455,12 @@
 "osm": "n1305138335",
 "partner": false,
 "i_jelo": true,
-"okusi_tradicije": true
+"okusi_tradicije": true,
+"radno_vrijeme": "Mo-Sa 11:00-21:00; Su 11:00-20:00",
+"rv_url": "https://gorskikotar.hr/en/hotel-bitoraj-2/",
+"rv_provjereno": "2026-12-22",
+"telefon": "+385 51 830 005",
+"rv_restorana": true
 },
 {
 "id": "Uw416543740",
@@ -1427,7 +1487,12 @@
 "adresa": "Brod na Kupi",
 "osm": "n1273000627",
 "partner": false,
-"i_jelo": true
+"i_jelo": true,
+"radno_vrijeme": "Mo-Su 09:00-24:00",
+"rv_url": "https://gorskikotar.hr/en/hotel-mance-2/",
+"rv_provjereno": "2026-12-22",
+"telefon": "+385 51 837 360",
+"rv_restorana": true
 },
 {
 "id": "Un10839677819",
@@ -1453,7 +1518,11 @@
 "osm": "w431847824",
 "partner": false,
 "okusi_tradicije": true,
-"i_jelo": true
+"i_jelo": true,
+"radno_vrijeme": "Mo-Su 11:00-22:00",
+"rv_url": "https://gorskikotar.hr/en/hotel-risnjak-restoran-goranska-kuca/",
+"rv_provjereno": "2026-12-22",
+"rv_restorana": true
 },
 {
 "id": "Uw455482341",
@@ -1546,7 +1615,12 @@
 "osm": "n11918508747",
 "partner": false,
 "i_jelo": true,
-"okusi_tradicije": true
+"okusi_tradicije": true,
+"radno_vrijeme": "Mo 08:00-22:00; Tu off; We-Su 08:00-22:00",
+"rv_url": "https://gorskikotar.hr/en/lovacki-dom-arnika-2/",
+"rv_provjereno": "2026-12-22",
+"telefon": "+385 51 835 187",
+"rv_restorana": true
 },
 {
 "id": "Un5906354786",

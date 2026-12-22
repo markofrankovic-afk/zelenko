@@ -12,6 +12,7 @@ for p in D["price"]:
         assert r in ids, f"{p['id']}: nema točke {r}"
     for j in ("hr", "en", "de"):
         assert p["tekst"][j]["prica"], f"{p['id']}: nema teksta {j}"
+        assert len(p["pitanje"][j]["o"]) == 3 and 0 <= p["pitanje"]["tocno"] < 3, f"{p['id']}: pitanje {j}"
     for q in dict.fromkeys([p["id"]] + p.get("qr", [])):
         assert q not in qr, f"dvostruka QR oznaka {q}"
         qr[q] = p["id"]

@@ -21,6 +21,28 @@
    }
   },
   {
+   "id": "zimske-ceste",
+   "razina": "upozorenje",
+   "provjereno": "2026-12-22",
+   "ref": null,
+   "od": "11-15",
+   "do": "04-15",
+   "tekst": {
+    "hr": {
+     "naslov": "Ceste zimi: obavezna zimska oprema",
+     "opis": "Vrijedi od 15. 11. do 15. 4. na zimskim dionicama. Kad snijega ima puno, zabrane su česte na cestama Vrbovsko – Ravna Gora – Kupjak, Hreljin – Fužine – Vrata i Sopač – Mrkopalj – Tuk. Prije puta provjeri HAK."
+    },
+    "en": {
+     "naslov": "Winter roads: winter equipment required",
+     "opis": "Applies from 15 November to 15 April on winter road sections. In heavy snow, restrictions are common on the Vrbovsko – Ravna Gora – Kupjak, Hreljin – Fužine – Vrata and Sopač – Mrkopalj – Tuk roads. Check HAK before you drive."
+    },
+    "de": {
+     "naslov": "Straßen im Winter: Winterausrüstung Pflicht",
+     "opis": "Gilt vom 15. November bis 15. April auf Winterabschnitten. Bei viel Schnee gibt es oft Sperren auf den Straßen Vrbovsko – Ravna Gora – Kupjak, Hreljin – Fužine – Vrata und Sopač – Mrkopalj – Tuk. Prüfe vor der Fahrt den HAK."
+    }
+   }
+  },
+  {
    "id": "cesta-jasenak",
    "razina": "upozorenje",
    "provjereno": "2026-10-23",
@@ -43,20 +65,20 @@
   {
    "id": "kuzelj",
    "razina": "upozorenje",
-   "provjereno": "2026-10-23",
+   "provjereno": "2026-12-22",
    "ref": "V03",
    "tekst": {
     "hr": {
      "naslov": "Kuželj: gradi se obilaznica",
-     "opis": "Na cesti uz Kupu moguća je regulacija prometa."
+     "opis": "Gradilište zimi miruje, a radovi se nastavljaju na proljeće. Na cesti uz Kupu moguća je regulacija prometa."
     },
     "en": {
      "naslov": "Kuželj: bypass under construction",
-     "opis": "Traffic control is possible on the road along the Kupa."
+     "opis": "The site is idle in winter and work resumes in spring. Traffic control is possible on the road along the Kupa."
     },
     "de": {
      "naslov": "Kuželj: Umgehungsstraße im Bau",
-     "opis": "Auf der Straße entlang der Kupa ist mit Verkehrsregelung zu rechnen."
+     "opis": "Im Winter ruht die Baustelle, im Frühjahr geht es weiter. Auf der Straße entlang der Kupa ist mit Verkehrsregelung zu rechnen."
     }
    }
   },

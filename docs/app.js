@@ -3,7 +3,7 @@
 "use strict";
 
 const CONFIG = {
-  verzija:"0.22.1",
+  verzija:"0.23.0",
   paket: "hr.frankovic.zelenko",   // Android paket na Google Playu (nakon prvog objavljivanja se ne može mijenjati)
   karta: "https://markofrankovic-afk.github.io/zelenko/karta/",   // pločice karte za aplikaciju s Playa (nisu u paketu)
   jezik: "hr",
@@ -47,7 +47,7 @@ const store = {
 };
 /* ekran ostaje upaljen dok snimaš, pratiš rutu ili te vodi navigacija; preglednik ga otpusti čim odeš iz aplikacije, pa ga tražimo ponovno */
 const EKRAN = { lock: null };
-const ekranTreba = () => !!(SN.stanje && !SN.stanje.pauza) || PR.aktivna || KN.aktivna;
+const ekranTreba = () => !!(SN.stanje && !SN.stanje.pauza && SN.watch !== "poz") || PR.aktivna || KN.aktivna;
 function ekranProvjeri() {
   try {
     if (!ekranTreba()) { if (EKRAN.lock) EKRAN.lock.release().catch(() => {}); EKRAN.lock = null; return; }
@@ -508,10 +508,10 @@ function rvStanje(s, now = new Date()) {
   return { otvoreno: false };
 }
 function rvOznaka(u, kratko) {
-  const st = rvStanje(u.radno_vrijeme);
+  const st = rvStanje(u.radno_vrijeme), re = st && u.rv_restorana ? esc(t("rv_restoran")) + ": " : "";   /* hotel: vrijeme vrijedi za restoran */
   if (!st) return `<span class="rv nep">${esc(t(kratko ? "rv_nepoznato_kratko" : u.telefon ? "rv_nepoznato" : "rv_nepoznato_bez"))}</span>`;
-  if (st.otvoreno) return `<span class="rv ok"><span class="dot"></span>${esc(st.stalno ? t("otvoreno_stalno") : t("otvoreno_do", { vrijeme: st.do }))}</span>`;
-  return `<span class="rv ne"><span class="dot"></span>${esc(st.dan ? t("zatvoreno_otvara", { dan: st.dan, vrijeme: st.vrijeme }) : t("zatvoreno"))}</span>`;
+  if (st.otvoreno) return `<span class="rv ok"><span class="dot"></span>${re}${esc(st.stalno ? t("otvoreno_stalno") : t("otvoreno_do", { vrijeme: st.do }))}</span>`;
+  return `<span class="rv ne"><span class="dot"></span>${re}${esc(st.dan ? t("zatvoreno_otvara", { dan: st.dan, vrijeme: st.vrijeme }) : t("zatvoreno"))}</span>`;
 }
 function rvLjudski(s) {
   const hr = T.rv_kratice || {};
@@ -534,6 +534,7 @@ function openUsluga(p) {
       <button class="btn" id="tFav" aria-pressed="${fav}" aria-label="${esc(fav ? t("spremljeno") : t("spremi"))}" style="flex:0 0 52px">${ic("star")}</button></div>
     ${x.opis ? `<p style="margin:0;font-size:1.06em">${esc(x.opis)}</p>` : ""}
     ${u.radno_vrijeme ? `<details class="tip"><summary>${esc(t("radno_vrijeme"))}</summary><p style="white-space:pre-line">${esc(rvLjudski(u.radno_vrijeme))}</p></details>` : ""}
+    ${u.rv_url ? `<a class="small muted" href="${esc(u.rv_url)}" target="_blank" rel="noopener" style="margin-top:-6px">${esc(t("rv_izvor", { izvor: t(u.rv_url.includes("gorskikotar.hr") ? "rv_izvor_tz" : "rv_izvor_web"), datum: new Date(u.rv_provjereno).toLocaleDateString(LOC()).replace(/\.$/, "") }))}</a>` : ""}
     ${u.adresa || u.mjesto ? `<div class="row small"><b>${esc(t("adresa"))}:</b><span>${esc([u.adresa, u.mjesto].filter(Boolean).join(", "))}${u.lokacija_priblizna ? " · " + esc(t("lokacija_priblizna")) : ""}</span></div>` : ""}
     ${u.partner ? "" : `<div class="card stack" style="gap:8px"><b>${esc(t("vlasnik_naslov"))}</b><span class="small muted">${esc(t("vlasnik_tekst"))}</span><a class="btn" style="align-self:flex-start" href="${mail}">${ic("msg")}${esc(t("vlasnik_gumb"))}</a></div>`}
     <p class="small muted" style="margin:0">${esc(t(u.osm ? "usluga_izvor" : u.izvor === "tz" ? "usluga_izvor_tz" : "usluga_izvor_vlasnik"))}</p></div>`);
@@ -839,7 +840,7 @@ function openRuta(id) {
   stops.forEach((p, i) => L.marker([p.lat, p.lon], { icon: L.divIcon({ className: "num-icon", html: String(i + 1), iconSize: [24, 24] }) }).addTo(mm));
   mm.fitBounds(L.latLngBounds(ll.flat()).pad(0.25)); setTimeout(() => mm.invalidateSize(), 60);
   sheetCleanup.push(() => { skini(); mm.remove(); });
-  $("#rKreni").onclick = () => { const st = stops[0] || (trasaLL(r) && { lat: trasaLL(r)[0][0][0], lon: trasaLL(r)[0][0][1] }); if (slobodna(r) && st) { openNav({ lat: st.lat, lon: st.lon }, stops[0] ? tx(stops[0]).naziv : x.naziv); gcEv("ruta-kreni"); } };
+  $("#rKreni").onclick = () => { if (slobodna(r) && trasaLL(r)) { pratiRutu(r); return; } const st = stops[0] || (trasaLL(r) && { lat: trasaLL(r)[0][0][0], lon: trasaLL(r)[0][0][1] }); if (slobodna(r) && st) { openNav({ lat: st.lat, lon: st.lon }, stops[0] ? tx(stops[0]).naziv : x.naziv); gcEv("ruta-kreni"); } };
   if ($("#rGpx")) $("#rGpx").onclick = () => fetch(r.gpx).then(x => x.ok ? x.text() : Promise.reject()).then(g => { spremiDatoteku(r.gpx.split("/").pop(), g, "application/gpx+xml"); gcEv("ruta-gpx"); }).catch(() => toast(t("gpx_nema")));
   $("#rJavi").onclick = () => { S.javiRuta = x.naziv; closeSheet(); go("sigurnost"); setTimeout(() => { const el = $("#jRuta"); if (el) el.scrollIntoView({ block: "center" }); }, 80); };
   $("#rKarta").onclick = () => { closeSheet(); go("karta"); setTimeout(() => trasaLL(r) ? pokaziRutu(id) : map.fitBounds(L.latLngBounds(ll.flat()).pad(0.3)), 80); };
@@ -1062,6 +1063,21 @@ function zimaDanas(r) {
     <div class="card stack" style="gap:6px"><b>${esc(t("zima_cesta_naslov"))}</b><span class="small" style="color:var(--ink2)">${esc(t("zima_cesta"))}</span>
       <a class="btn" href="https://www.hak.hr/info/stanje-na-cestama/" target="_blank" rel="noopener" style="align-self:flex-start">${esc(t("zima_hak"))}</a></div></section>`;
 }
+/* stanje na terenu: „od”/„do” (MM-DD) su obavijesti koje vrijede samo dio godine. Android aplikacija novo stanje čita s weba
+   (data/stanje.json), pa stiže i bez nove verzije na Playu; web ga ionako dobiva svježeg. */
+function stanjeVrijedi(s, now) {
+  if (!s.od || !s.do) return true;
+  const d = String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+  return s.od <= s.do ? d >= s.od && d <= s.do : d >= s.od || d <= s.do;
+}
+const STANJE_URL = new URL("../data/stanje.json", CONFIG.karta).href;
+async function stanjeSvjeze(ugradeno) {
+  const ok = x => x && x.izdano && Array.isArray(x.stanje) && x.stanje.every(s => s && s.tekst && s.tekst.hr);
+  let naj = ok(ugradeno) ? ugradeno : { izdano: "", stanje: DANAS.stanje };
+  const uzmi = x => { if (ok(x) && x.izdano > naj.izdano) { naj = x; DANAS.stanje = x.stanje; if (S.view === "danas") renderDanas(); return true; } };
+  uzmi(store.get("gk-stanje", null));
+  try { const r = await fetch(STANJE_URL, { cache: "no-store" }); if (r.ok) { const x = await r.json(); if (uzmi(x)) store.set("gk-stanje", x); } } catch (e) { /* bez signala ostaje zadnje poznato */ }
+}
 async function renderDanas() {
   const r = ref(), now = new Date(), st = sunTimes(now, r.lat, r.lon), sez = sezona(now);
   const datum = now.toLocaleDateString(LOC(), { weekday: "long", day: "numeric", month: "long" });
@@ -1085,7 +1101,7 @@ async function renderDanas() {
     ${putovnicaKartica()}
     ${zimaDanas(r)}
     <section class="stack" style="gap:8px"><h2>${esc(t("stanje_na_terenu"))}</h2>
-      ${(DANAS.stanje || []).map(s => `<button class="card list-row" ${s.ref ? `data-open="${s.ref}"` : ""} style="align-items:flex-start;padding:12px 14px">
+      ${(DANAS.stanje || []).filter(s => stanjeVrijedi(s, now)).map(s => `<button class="card list-row" ${s.ref ? `data-open="${s.ref}"` : ""} style="align-items:flex-start;padding:12px 14px">
         <span class="dot" style="margin-top:6px;background:${s.razina === "upozorenje" ? "var(--warn)" : "var(--muted)"}"></span>
         <span class="t"><b>${esc(tx(s).naslov)}</b><span style="color:var(--ink2)">${esc(tx(s).opis)}</span><span>${esc(s.provjereno ? t("provjereno", { datum: new Date(s.provjereno).toLocaleDateString(LOC()) }) : t("opce_upozorenje"))}</span></span></button>`).join("")}</section>
     ${ideje.length ? `<section class="stack" style="gap:8px"><h2>${esc(t("ideje_" + sez))}</h2><div class="ideas">${ideje.map(i => `<button class="idea" data-open="${i.ref}"><span class="top${SLIKE[i.ref] ? " foto" : ""}" style="background:${i.boja}${SLIKE[i.ref] ? `;background-image:url('${esc(fotoSrc(SLIKE[i.ref]))}')` : ""}"><span>${esc(tx(i).oznaka)}</span></span><span class="b"><b>${esc(tx(i).naslov)}</b><span>${esc(tx(i).opis)}</span></span></button>`).join("")}</div></section>` : ""}
@@ -1155,21 +1171,51 @@ function snimSekcija() {
 function snimKreni() {
   if (!jePro()) { openSheet(t("snim_naslov"), `<div class="stack"><p style="margin:0">${esc(t("snim_pro"))}</p><p class="small muted" style="margin:0">${esc(t("pro_cijena"))}</p><button class="btn" data-pro style="align-self:flex-start">${esc(t("pro_sto"))}</button></div>`); return; }
   if (!SN.stanje) { SN.stanje = { start: Date.now(), od: Date.now(), trajanje: 0, m: 0, uspon: 0, ref: null, p: [] }; snimSpremi(); gcEv("snim-kreni"); }
-  SN.prviPut = true; go("karta"); snimGPS(); snimCrtaj(); snimPanel(); toast(t("snim_ekran"));
+  SN.prviPut = true; go("karta"); snimGPS(); snimCrtaj(); snimPanel(); toast(t(SN.watch === "poz" ? "snim_pozadina" : "snim_ekran"));
 }
 function snimGPS() {
   if (SN.watch != null || !SN.stanje || SN.stanje.pauza) return;
-  if (!GEO) { toast(t("snim_greska_gps")); return; }
+  if (!GEO && !pozPlugin()) { toast(t("snim_greska_gps")); return; }
   if (!SN.stanje.od) SN.stanje.od = Date.now();
-  SN.watch = GEO.watchPosition(snimTocka, () => toast(t("snim_greska_gps")), { enableHighAccuracy: true, maximumAge: 2000, timeout: 30000 });
+  if (pozPlugin()) { SN.watch = "poz"; pozProvjeri(); }
+  else SN.watch = GEO.watchPosition(snimTocka, () => toast(t("snim_greska_gps")), { enableHighAccuracy: true, maximumAge: 2000, timeout: 30000 });
   ekranProvjeri();
   clearInterval(SN.tik); SN.tik = setInterval(snimPanel, 15000);
   mrakStart();
 }
 function snimStani() {
-  if (SN.watch != null) GEO.clearWatch(SN.watch);
+  if (SN.watch != null && SN.watch !== "poz") GEO.clearWatch(SN.watch);
   SN.watch = null; clearInterval(SN.tik);
-  setTimeout(ekranProvjeri, 0);
+  setTimeout(() => { ekranProvjeri(); pozProvjeri(); }, 0);
+}
+/* Android: GPS i s ugašenim ekranom (dodatak background-geolocation, uz stalnu obavijest) dok snimaš ili pratiš rutu.
+   U pregledniku toga nema, pa tamo ekran ostaje upaljen. */
+const POZ = { id: null, kvar: false };
+const pozPlugin = () => NATIVNO && !POZ.kvar && window.Capacitor.Plugins && window.Capacitor.Plugins.BackgroundGeolocation;
+const pozTreba = () => SN.watch === "poz" || PR.aktivna;
+async function pozProvjeri() {
+  const P = pozPlugin(); if (!P) return;
+  if (!pozTreba()) { if (POZ.id != null) { const id = POZ.id; POZ.id = null; try { await P.removeWatcher({ id: await id }); } catch (e) {} } return; }
+  if (POZ.id != null) return;
+  POZ.id = pozDozvole().then(() => P.addWatcher({ backgroundTitle: t("poz_naslov"), backgroundMessage: t("poz_tekst"), requestPermissions: false, stale: false, distanceFilter: 5 }, (l, err) => {
+    if (err || !l) { if (err) pozKvar(); return; }
+    S.pos = { lat: l.latitude, lon: l.longitude, acc: l.accuracy || 0, alt: l.altitude };
+    if (SN.watch === "poz") snimTocka({ coords: l });
+    if (PR.aktivna) pratiPanel();
+  }));
+  POZ.id.catch(pozKvar);
+}
+/* dozvole jedna za drugom i prije dodatka: Android 14 servis za GPS ne pokreće bez dozvole za lokaciju, a kasnije ga dodatak ne pokušava opet */
+async function pozDozvole() {
+  if (GEO) await new Promise((ok, ne) => GEO.getCurrentPosition(ok, e => e && e.code === 1 ? ne(e) : ok(), { enableHighAccuracy: false, maximumAge: 600000, timeout: 5000 }));
+  const LN = mrakLN(); if (LN) try { await LN.requestPermissions(); } catch (e) { /* bez dozvole se obavijest ne vidi, GPS svejedno radi */ }
+}
+function pozKvar() {   /* bez dozvole ili dodatka: obično praćenje dok je ekran upaljen */
+  if (POZ.kvar) return; const P = pozPlugin(), id = POZ.id; POZ.kvar = true; POZ.id = null;
+  if (id) id.then(i => P.removeWatcher({ id: i })).catch(() => {});
+  setTimeout(() => { POZ.kvar = false; }, 60000);   /* sljedeći put pokušaj opet: korisnik je u međuvremenu možda dopustio GPS */
+  if (SN.watch === "poz") { SN.watch = null; snimGPS(); }
+  ekranProvjeri();
 }
 function snimTocka(pos) {
   const st = SN.stanje; if (!st || st.pauza) return;
@@ -1419,6 +1465,7 @@ function priceKartica() {
   return `<button class="card stack" id="pSve" style="gap:6px;text-align:left;border-left:6px solid #8A5A2B;padding:14px">
     <span class="eyebrow">${esc(t("price_eyebrow"))}</span><b style="font-size:1.12em">${esc(t("price_naslov"))}</b>
     <span class="small" style="color:var(--ink2)">${esc(t("price_uvod", { n: PRICE.price.length }))}</span>
+    ${PRICE.price[0].pitanje ? `<span class="row small" style="gap:8px">${zir(22, potStanje().n ? 1 : 0)}<span><b>${esc(t("pot_naslov"))}</b> · ${esc(t("pot_stanje", potStanje()))}</span></span>` : ""}
     <span class="row small" style="gap:6px;color:var(--accent);font-weight:600">${esc(t("price_otvori"))}${ic("chevron")}</span></button>`;
 }
 function pricaKartice(id) {
@@ -1434,6 +1481,7 @@ function openPrica(id) {
     <div><h1 style="margin:0">${esc(z.naslov)}</h1><span class="small muted">${esc(z.mjesto)}</span></div>
     ${z.kratko ? `<p style="margin:0;font-style:italic;background:rgba(138,90,43,.12);padding:12px 14px;border-radius:12px">${esc(z.kratko)}</p>` : ""}
     ${z.prica.split(/\n+/).map(v => `<p style="margin:0;font-size:1.06em">${esc(v)}</p>`).join("")}
+    ${potragaHtml(x)}
     ${refs.length ? `<section class="stack" style="gap:4px"><h3>${esc(t("price_mjesta"))}</h3>${refs.map(r => `<button class="list-row" data-open="${r}"><span class="dot" style="background:${boja(BY[r])}"></span><span class="t"><b>${esc(tx(BY[r]).naziv)}</b><span>${esc(katNaziv(BY[r]))}${S.pos ? " · " + fmtDist(hav(S.pos, BY[r])) : ""}</span></span>${ic("chevron")}</button>`).join("")}</section>` : ""}
     <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="pDijeli">${ic("share")}${esc(t("podijeli"))}</button><button class="btn" id="pSve2">${esc(t("price_sve"))}</button></div>
     <div class="small muted" style="border-top:1px solid var(--line2);padding-top:12px">${esc(t("price_autor", { autor: PRICE.autor }))}${CONFIG.jezik !== "hr" ? " " + esc(t("price_prijevod")) : ""}<br>${esc(t("price_izvori"))}: ${izv}</div>
@@ -1447,14 +1495,65 @@ function openPrica(id) {
 }
 function openPriceSve() {
   const grupa = s => PRICE.price.filter(x => x.serija === s || x.serija === "oboje");
-  const red = x => `<button class="list-row" data-open="p:${esc(x.id)}" style="align-items:flex-start"><span class="t"><b>${esc(jz(x.tekst).naslov)}</b><span>${esc(jz(x.tekst).mjesto)}</span></span>${ic("chevron")}</button>`;
+  const red = x => `<button class="list-row" data-open="p:${esc(x.id)}" style="align-items:flex-start"><span class="t"><b>${esc(jz(x.tekst).naslov)}</b><span>${esc(jz(x.tekst).mjesto)}</span></span>${x.pitanje ? zir(24, POT()[x.id] || 0) : ""}${ic("chevron")}</button>`;
   openSheet(t("price_naslov"), `<div class="stack">
     <h1 style="margin:0">${esc(t("price_naslov"))}</h1><p style="margin:0;color:var(--ink2)">${esc(t("price_opis"))}</p>
+    ${potragaKartica()}
     <section class="stack" style="gap:2px"><h3>${esc(t("price_serija_podmetaci"))}</h3>${grupa("podmetaci").map(red).join("")}</section>
     <section class="stack" style="gap:2px"><h3>${esc(t("price_serija_sindra"))}</h3>${grupa("sindra").map(red).join("")}</section>
   </div>`);
 }
 document.addEventListener("click", e => { if (e.target.closest("#pSve")) openPriceSve(); });
+
+/* ---------- potraga za žirevima (za djecu, besplatno): pitanje uz svaku priču; na mjestu iz priče zlatni žir; za sve žireve diploma ---------- */
+const POT = () => store.get("gk-potraga", {});   /* { id priče: 1 = žir, 2 = zlatni } */
+const zir = (px, stanje) => { const [k, j] = stanje === 2 ? ["#9A6A00", "#F2B632"] : stanje ? ["#5C3A1E", "#A9713C"] : ["#8b8b8b", "#c4c4c4"]; return `<svg aria-hidden="true" width="${px}" height="${px}" viewBox="0 0 40 40" style="flex:0 0 ${px}px"><path d="M10 17 C10 29 16 36 20 38 C24 36 30 29 30 17 Z" fill="${j}"/><path d="M7 17 C7 10 13 7 20 7 C27 7 33 10 33 17 C33 19 31 20 29 20 L11 20 C9 20 7 19 7 17 Z" fill="${k}"/><path d="M20 8 L20 2" stroke="${k}" stroke-width="3" stroke-linecap="round"/></svg>`; };
+function potStanje() { const p = POT(), v = PRICE.price.map(x => p[x.id] || 0); return { n: v.filter(Boolean).length, z: v.filter(q => q === 2).length, ukupno: v.length }; }
+function potragaHtml(x) {
+  if (!x.pitanje) return "";
+  const st = POT()[x.id] || 0, q = x.pitanje[CONFIG.jezik] || x.pitanje.hr;
+  return `<section class="card stack" id="potBox" data-prica="${esc(x.id)}" style="gap:10px"><div class="row" style="gap:10px">${zir(34, st)}<b>${esc(t(st ? "pot_naslov" : "pot_pitanje"))}</b></div>
+    ${st ? `<span>${esc(t(st === 2 ? "pot_zlatni" : "pot_imas"))}</span>${st === 1 && x.refs.some(r => BY[r]) ? `<span class="small muted">${esc(t("pot_dodi"))}</span><button class="btn" data-potzlatni>${ic("loc")}${esc(t("pot_zlatni_gumb"))}</button>` : ""}`
+      : `<span>${esc(q.p)}</span><div class="stack" style="gap:8px">${q.o.map((o, i) => `<button class="btn" data-pot="${i}" style="justify-content:flex-start;text-align:left">${esc(o)}</button>`).join("")}</div><span class="small" id="potPoruka" role="status"></span>`}</section>`;
+}
+function potSpremi(id, v) { const p = POT(); p[id] = Math.max(v, p[id] || 0); store.set("gk-potraga", p); const b = $("#potBox"); if (b && b.dataset.prica === id) b.outerHTML = potragaHtml(PBY[id]); if (S.view === "danas") renderDanas(); }
+function potragaKartica() {
+  const s = potStanje(); if (!s.ukupno || !PRICE.price[0].pitanje) return "";
+  return `<section class="card stack" style="gap:10px"><div class="row" style="gap:10px">${medo(46, true)}<span class="t" style="flex:1;display:flex;flex-direction:column"><b>${esc(t("pot_naslov"))}</b><span class="small muted">${esc(t("pot_stanje", s))}</span></span></div>
+    <span class="small" style="color:var(--ink2)">${esc(t("pot_opis"))}</span><span class="prog"><i style="width:${Math.round(100 * s.n / s.ukupno)}%"></i></span>
+    ${s.n === s.ukupno ? `<div class="field"><label for="potIme">${esc(t("pot_ime"))}</label><input id="potIme" maxlength="40" autocomplete="off" value="${esc(store.get("gk-potraga-ime", ""))}"></div><button class="btn primary" id="potDiploma">${ic("share")}${esc(t("pot_diploma"))}</button>` : `<span class="small muted">${esc(t("pot_diploma_jos", s))}</span>`}</section>`;
+}
+async function potDiploma() {
+  const s = potStanje(); if (s.n < s.ukupno) return;
+  const ime = ($("#potIme").value || "").trim(); store.set("gk-potraga-ime", ime);
+  const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d"), f = cv("--f-disp") || "system-ui, sans-serif", fT = cv("--f-body") || f;
+  g.fillStyle = "#F6F1E7"; g.fillRect(0, 0, W, H); g.strokeStyle = "#15803D"; g.lineWidth = 14; g.strokeRect(40, 40, W - 80, H - 80); g.strokeStyle = "#C2700A"; g.lineWidth = 4; g.strokeRect(64, 64, W - 128, H - 128);
+  const slika = async svg => { const i = new Image(); i.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); try { await i.decode(); } catch (e) {} return i.naturalWidth ? i : null; };
+  const m = await slika(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="36 20 168 220" width="336" height="440">${MEDO_TIJELO}${MEDO_GLAVA}</svg>`), z = await slika(zir(90, 2).replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"'));
+  if (m) g.drawImage(m, W / 2 - 168, 120, 336, 440);
+  const red = (tx0, y, font, boja, max) => { let v = +font.match(/(\d+)px/)[1]; g.fillStyle = boja; g.textAlign = "center"; do { g.font = font.replace(/\d+px/, v + "px"); v -= 2; } while (g.measureText(tx0).width > max && v > 20); g.fillText(tx0, W / 2, y); };
+  red(t("pot_diploma_n").toUpperCase(), 690, `800 110px ${f}`, "#1A4129", 860);
+  if (ime) red(ime, 820, `700 84px ${f}`, "#C2700A", 860);
+  red(t("pot_diploma_za"), ime ? 920 : 850, `600 54px ${fT}`, "#22201B", 860);
+  if (z) for (let i = -1; i < 2; i++) g.drawImage(z, W / 2 - 45 + i * 120, 980, 90, 90);
+  red(t("pot_stanje", s), 1140, `600 40px ${fT}`, "#4A4238", 860);
+  red(new Date().toLocaleDateString(LOC()), 1200, `500 34px ${fT}`, "#4A4238", 860);
+  red("Zelenko – Gorski kotar Guide", 1262, `700 34px ${f}`, "#15803D", 860);
+  const blob = await new Promise(r => c.toBlob(r, "image/png")); if (!blob) { toast(t("slika_greska")); return; }
+  await podijeliSliku(blob, "zelenko-diploma.png", t("pot_diploma_n"), t("pot_diploma_tekst", s), "potraga-diploma");
+}
+document.addEventListener("click", e => {
+  if (e.target.closest("#potDiploma")) { potDiploma(); return; }
+  const box = e.target.closest("#potBox"); if (!box) return; const x = PBY[box.dataset.prica], b = e.target.closest("[data-pot]");
+  if (b) {
+    if (+b.dataset.pot === x.pitanje.tocno) { potSpremi(x.id, 1); toast(t("pot_tocno")); gcEv("potraga-zir"); }
+    else { b.disabled = true; $("#potPoruka").textContent = t("pot_krivo"); }
+  }
+  if (e.target.closest("[data-potzlatni]")) getPos(p => {
+    const d = Math.min(...x.refs.filter(r => BY[r]).map(r => hav(p, BY[r]) - ((pecatZa(r) || {}).r || 800)));   /* isti krug kao za pečat (jezero, kanjon…), inače 800 m (mjesto, poučna staza) */
+    if (d <= 0 && (p.acc || 0) <= 300) { potSpremi(x.id, 2); toast(t("pot_zlatni")); gcEv("potraga-zlatni"); } else toast(d <= 0 ? t("pecat_netocno") : t("pot_daleko", { d: fmtDist(d) }));
+  }, () => toast(t("lokacija_odbijena")));
+});
 addEventListener("hashchange", () => { const m = location.hash.match(/^#prica\/([\w-]+)/), id = m && (PRICE.qr[m[1]] || m[1]); if (id && PBY[id]) openPrica(id); });
 
 /* ---------- moji izleti (Pro): vlastiti plan dana od spremljenih mjesta ---------- */
@@ -1595,23 +1694,50 @@ function uvozGpx(file) {
 const PR = { aktivna: false };
 function pratiKreni(x) {
   pratiKraj(); closeSheet(); go("karta");
-  const ll = x.p.map(p => [p[0], p[1]]), kum = [0];
-  for (let i = 1; i < ll.length; i++) kum.push(kum[i - 1] + hav({ lat: ll[i - 1][0], lon: ll[i - 1][1] }, { lat: ll[i][0], lon: ll[i][1] }));
-  Object.assign(PR, { aktivna: true, ime: x.ime, ll, kum, izvan: false, stigao: false, s: 0, bioNaPutu: false, sloj: L.layerGroup([L.polyline(ll, { color: cv("--ink"), weight: 8, opacity: .5, interactive: false }), L.polyline(ll, { color: cv("--amber"), weight: 5, interactive: false })]).addTo(map) });
-  map.fitBounds(L.latLngBounds(ll).pad(0.15));
-  locate(false); ekranProvjeri();
+  const dijelovi = x.dijelovi || [x.p.map(p => [p[0], p[1]])];
+  Object.assign(PR, { aktivna: true, ime: x.ime, dijelovi, krug: !!x.krug, obrativa: !!x.obrativa, stajalista: x.stajalista || [], okrenuta: !x.krug && !x.obrativa,
+    izvan: false, stigao: false, s: 0, bioNaPutu: false, sloj: L.layerGroup([L.polyline(dijelovi, { color: cv("--ink"), weight: 8, opacity: .5, interactive: false }), L.polyline(dijelovi, { color: cv("--amber"), weight: 5, interactive: false })]).addTo(map) });
+  pratiSlozi();
+  map.fitBounds(L.latLngBounds(PR.ll).pad(0.15));
+  locate(false); ekranProvjeri(); pozProvjeri();
   PR.tik = setInterval(pratiPanel, 3000); pratiPanel(); mrakStart(); gcEv("prati-rutu");
 }
 function pratiKraj() {
   if (!PR.aktivna) return;
   clearInterval(PR.tik); if (PR.sloj) map.removeLayer(PR.sloj);
-  Object.assign(PR, { aktivna: false, sloj: null }); $("#pratiPanel").hidden = true; ekranProvjeri();
+  Object.assign(PR, { aktivna: false, sloj: null }); $("#pratiPanel").hidden = true; ekranProvjeri(); pozProvjeri();
+}
+/* rute iz aplikacije: isto praćenje, uz sljedeće stajalište. Kružna kreće odakle si, a linijska pješačka u smjeru od kraja kojem si bliže. */
+function pratiRutu(r) {
+  const st = r.tocke.map(i => BY[i]).filter(Boolean);
+  pratiKreni({ ime: tx(r).naziv, dijelovi: trasaLL(r), krug: r.oblik === "kruzna", obrativa: r.oblik === "linijska" && r.vrsta !== "biciklisticka", stajalista: st });
+  gcEv("ruta-kreni");
+}
+/* dijelovi → jedna linija; prekid veći od 60 m (rupa u OSM-u) ne broji se u duljinu i na njemu se ne traži položaj */
+function pratiSlozi() {
+  const ll = [], kum = [], rupe = new Set(); const h = (a, b) => hav({ lat: a[0], lon: a[1] }, { lat: b[0], lon: b[1] });
+  for (const d of PR.dijelovi) d.forEach((q, j) => {
+    const z = ll[ll.length - 1], m = z ? h(z, q) : 0, rupa = z && j === 0 && m > 60;
+    if (rupa) rupe.add(ll.length); kum.push(z ? kum[kum.length - 1] + (rupa ? 0 : m) : 0); ll.push(q);
+  });
+  Object.assign(PR, { ll, kum, rupe });
+  const s0 = PR.s; let od = 0; PR.st = [];
+  for (const p of PR.stajalista) { PR.s = od; const n = pratiNaTrasi(p, 250); if (n.d <= 250) PR.st.push({ p, s: n.s }); }
+  PR.st.sort((a, b) => a.s - b.s); PR.s = s0;
+}
+function pratiOkreni() {   /* jednom, kad si prvi put uz trasu */
+  PR.okrenuta = true; PR.s = 0; const u = PR.kum[PR.kum.length - 1];
+  let b = null; const kx = Math.cos(S.pos.lat * Math.PI / 180);
+  PR.ll.forEach((q, i) => { const d = Math.hypot((q[1] - S.pos.lon) * kx, q[0] - S.pos.lat); if (!b || d < b.d) b = { d, i }; });
+  if (PR.krug) { const s = PR.kum[b.i]; if (s > 100 && u - s > 100) { const l = PR.ll; PR.dijelovi = [l.slice(b.i).concat(l.slice(0, b.i + 1))]; pratiSlozi(); } }
+  else if (PR.kum[b.i] > u * .6) { PR.dijelovi = PR.dijelovi.map(d => d.slice().reverse()).reverse(); pratiSlozi(); }
 }
 /* najbliža točka na trasi (ravna projekcija, dovoljno točna na ovim udaljenostima). Gdje se trasa preklapa ili vraća
    na početak (kružne rute), od podjednako bliskih dijelova uzima se onaj najbliži dosad prijeđenom putu (PR.s). */
-function pratiNaTrasi(pos) {
+function pratiNaTrasi(pos, dalj = 50) {
   const kx = 111320 * Math.cos(pos.lat * Math.PI / 180), ky = 110540; let best = { d: Infinity, s: 0 }; const svi = [];
   for (let i = 1; i < PR.ll.length; i++) {
+    if (PR.rupe.has(i)) continue;
     const ax = (PR.ll[i - 1][1] - pos.lon) * kx, ay = (PR.ll[i - 1][0] - pos.lat) * ky, bx = (PR.ll[i][1] - pos.lon) * kx, by = (PR.ll[i][0] - pos.lat) * ky;
     const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy, u = l2 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / l2)) : 0;
     const px = ax + u * dx, py = ay + u * dy, d = Math.hypot(px, py);
@@ -1620,30 +1746,34 @@ function pratiNaTrasi(pos) {
   }
   const od = PR.s || 0, cijena = q => q.s >= od ? q.s - od : (od - q.s) * 3;   /* naprijed je vjerojatnije nego natrag (tamo-natrag istom stazom) */
   let izb = best;
-  for (const q of svi) if (q.d <= best.d + 25 && q.d <= 50 && cijena(q) < cijena(izb) - 60) izb = q;
+  for (const q of svi) if (q.d <= best.d + 25 && q.d <= dalj && cijena(q) < cijena(izb) - 60) izb = q;
   return { d: best.d, s: izb.s };
 }
 function pratiPanel() {
   const el = $("#pratiPanel"); if (!PR.aktivna) { el.hidden = true; return; }
   el.hidden = false;
-  const ukupno = PR.kum[PR.kum.length - 1];
-  let tijelo;
+  let tijelo, daleko = false;
   if (!S.pos) tijelo = `<p class="kn-poruka">${esc(t("lokacija_trazim"))}</p>`;
   else {
-    const n = pratiNaTrasi(S.pos);
-    if (n.d > 150) { tijelo = `<p class="kn-poruka">${esc(t("prati_daleko", { d: fmtDist(n.d) }))}</p>`; PR.izvan = false; }
+    let n = pratiNaTrasi(S.pos);
+    if (!PR.okrenuta && n.d <= 100) { pratiOkreni(); n = pratiNaTrasi(S.pos); }
+    const ukupno = PR.kum[PR.kum.length - 1];
+    if (n.d > 150) { daleko = true; tijelo = `<p class="kn-poruka">${esc(t("prati_daleko", { d: fmtDist(n.d) }))}</p>${PR.bioNaPutu && PR.rupe.size ? `<p class="small muted" style="margin:0">${esc(t("prati_rupa"))}</p>` : ""}`; PR.izvan = false; }
     else {
       const izvan = n.d > 50;
-      if (izvan && !PR.izvan) { try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {} }
+      if (izvan && !PR.izvan) { try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {}
+        const LN = document.hidden && mrakLN(); if (LN) LN.schedule({ notifications: [{ id: 4502, title: t("prati_naslov"), body: t("prati_obavijest", { d: fmtDist(n.d) }) }] }).catch(() => {}); }
       PR.izvan = izvan;
+      const sad = Math.max(PR.s, n.s), sl = PR.st.find(q => q.s > sad + 30);
       tijelo = `${izvan ? `<p class="kn-poruka" style="color:var(--sos)">${esc(t("prati_skrenuo", { d: fmtDist(n.d) }))}</p>` : ""}
-        <div class="kn-stat"><b>${fmtDist(n.s)}</b><span>${esc(t("prati_prijedeno"))}</span><b>${fmtDist(Math.max(0, ukupno - n.s))}</b><span>${esc(t("kn_ostalo"))}</span></div>`;
+        <div class="kn-stat"><b>${fmtDist(n.s)}</b><span>${esc(t("prati_prijedeno"))}</span><b>${fmtDist(Math.max(0, ukupno - n.s))}</b><span>${esc(t("kn_ostalo"))}</span></div>
+        ${sl || (PR.st.length && PR.st.length === PR.stajalista.length) ? `<p class="small" style="margin:0">${esc(sl ? t("prati_sljedece", { naziv: tx(sl.p).naziv, d: fmtDist(sl.s - sad) }) : t("prati_na_kraju"))}</p>` : ""}`;
       PR.s = Math.max(PR.s, n.s); if (ukupno - n.s >= 30) PR.bioNaPutu = true;   /* „Stigao si” tek kad je dio rute stvarno prijeđen */
       if (PR.bioNaPutu && ukupno - n.s < 30 && !PR.stigao) { PR.stigao = true; toast(t("kn_stigao")); }
     }
   }
   el.innerHTML = `<div class="kn-glava"><span class="small muted">${esc(t("prati_naslov"))} · ${esc(PR.ime)}</span></div>${tijelo}
-    <div class="row kn-gumbi">${S.pos && pratiNaTrasi(S.pos).d > 150 ? `<button class="btn" data-pr="pocetak">${ic("nav")}${esc(t("prati_do_pocetka"))}</button>` : ""}<button class="btn" data-pr="centar">${ic("loc")}${esc(t("kn_centriraj"))}</button><button class="btn" data-pr="kraj">${esc(t("kn_zavrsi"))}</button></div>`;
+    <div class="row kn-gumbi">${daleko ? `<button class="btn" data-pr="pocetak">${ic("nav")}${esc(t("prati_do_pocetka"))}</button>` : ""}<button class="btn" data-pr="centar">${ic("loc")}${esc(t("kn_centriraj"))}</button><button class="btn" data-pr="kraj">${esc(t("kn_zavrsi"))}</button></div>`;
 }
 $("#pratiPanel").addEventListener("click", e => {
   const b = e.target.closest("[data-pr]"); if (!b) return;
@@ -1674,19 +1804,21 @@ async function putovnicaSlika() {
   zadnji.forEach((x, i) => { let s = "✓ " + tx(BY[x.id]).naziv.replace(/\s*\(.*?\)/, ""); while (g.measureText(s).width > W - 160 && s.length > 4) s = s.slice(0, -2); if (s !== "✓ " + tx(BY[x.id]).naziv.replace(/\s*\(.*?\)/, "")) s = s.trim() + "…"; g.fillText(s, W / 2, 1000 + i * 56); });
   g.globalAlpha = .9; g.font = `700 38px ${font}`; g.fillText("Zelenko – Gorski kotar Guide", W / 2, H - 70); g.globalAlpha = 1;
   const blob = await new Promise(r => c.toBlob(r, "image/png")); if (!blob) { toast(t("slika_greska")); return; }
-  const ime = "zelenko-putovnica.png", tekst = t("slika_tekst", { n, ukupno: N });
+  await podijeliSliku(blob, "zelenko-putovnica.png", t("putovnica"), t("slika_tekst", { n, ukupno: N }), "putovnica-slika");
+}
+async function podijeliSliku(blob, ime, naslov, tekst, dogadaj) {
   const P = NATIVNO && window.Capacitor.Plugins;
   try {
     if (P && P.Filesystem && P.Share) {
       const b64 = await new Promise((ok, ne) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = ne; r.readAsDataURL(blob); });
       const w = await P.Filesystem.writeFile({ path: ime, data: b64, directory: "CACHE" });
-      await P.Share.share({ title: t("putovnica"), text: tekst, files: [w.uri] });
+      await P.Share.share({ title: naslov, text: tekst, files: [w.uri] });
     } else {
       const f = new File([blob], ime, { type: "image/png" });
       if (!PREGLED && navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f], text: tekst });
       else await spremiDatoteku(ime, blob, "image/png");
     }
-    gcEv("putovnica-slika");
+    gcEv(dogadaj);
   } catch (e) { if (!/cancel|abort/i.test((e && (e.name + e.message)) || "")) toast(t("slika_greska")); }
 }
 document.addEventListener("click", e => { if (e.target.closest("#pSlika")) putovnicaSlika(); });
@@ -1981,7 +2113,7 @@ async function spremiDatoteku(ime, sadrzaj, tip) {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 function izvozKopije() {
-  const data = { app: "gk-vodic", v: 1, t: new Date().toISOString(), favs: S.favs, moja: S.moja, car: S.car, pecati: S.pecati, tragovi: store.get("gk-tragovi", []), izleti: miSvi(), big: store.get("gk-big", false) };
+  const data = { app: "gk-vodic", v: 1, t: new Date().toISOString(), favs: S.favs, moja: S.moja, car: S.car, pecati: S.pecati, tragovi: store.get("gk-tragovi", []), izleti: miSvi(), potraga: POT(), big: store.get("gk-big", false) };
   spremiDatoteku("gorski-kotar-kopija-" + new Date().toISOString().slice(0, 10) + ".json", JSON.stringify(data, null, 1), "application/json");
 }
 function uvozKopije(file) {
@@ -1990,6 +2122,7 @@ function uvozKopije(file) {
     S.favs = Array.isArray(d.favs) ? d.favs.filter(i => BY[i]) : []; S.moja = Array.isArray(d.moja) ? d.moja : []; S.car = d.car || null; S.pecati = d.pecati && typeof d.pecati === "object" ? d.pecati : {};
     if (Array.isArray(d.tragovi)) store.set("gk-tragovi", d.tragovi);
     if (Array.isArray(d.izleti)) miSpremi(d.izleti.filter(x => x && x.id && Array.isArray(x.tocke)));
+    if (d.potraga && typeof d.potraga === "object") store.set("gk-potraga", d.potraga);
     store.set("gk-pecati", S.pecati); store.set("gk-fav", S.favs); store.set("gk-moja", S.moja); store.set("gk-car", S.car); store.set("gk-big", !!d.big);
     document.documentElement.classList.toggle("big", !!d.big);
     renderChips(); renderMarkers(); renderCarMarker(); renderSigurnost(); toast(t("kopija_ok"));
@@ -2034,6 +2167,7 @@ async function boot() {
   go(["karta", "danas", "gastro", "rute", "moje", "sigurnost"].includes(h) ? h : hp ? "danas" : "karta");
   if (pid && PBY[pid]) setTimeout(() => openPrica(pid), 300);
   gcInit();
+  if (NATIVNO) get("data/stanje.json").catch(() => null).then(stanjeSvjeze);
   if (!store.get("gk-pozdrav", false) && !hp) setTimeout(openPozdrav, 500);
   if (!PREGLED && !NATIVNO && "serviceWorker" in navigator && location.protocol !== "file:") {
     const imaoSW = !!navigator.serviceWorker.controller;

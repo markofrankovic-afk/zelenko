@@ -34,7 +34,34 @@
    "qr": [
     "pesnik",
     "crni-lug"
-   ]
+   ],
+   "pitanje": {
+    "tocno": 1,
+    "hr": {
+     "p": "Kako se zove običaj kad pesniki nekoga bace u zrak?",
+     "o": [
+      "kolo",
+      "šicanje",
+      "harmonika"
+     ]
+    },
+    "en": {
+     "p": "What is it called when the pesniki toss someone into the air?",
+     "o": [
+      "kolo",
+      "šicanje",
+      "accordion"
+     ]
+    },
+    "de": {
+     "p": "Wie heißt es, wenn die Pesniki jemanden in die Luft werfen?",
+     "o": [
+      "Kolo",
+      "Šicanje",
+      "Akkordeon"
+     ]
+    }
+   }
   },
   {
    "id": "klepac",
@@ -63,6 +90,33 @@
      "mjesto": "Tal der Kupa und Čabranka",
      "kratko": "Der schwache Hirte Petar bekam wundersame Kräfte und riss Bäume aus der Erde. Mit einem Baumstamm in den Händen vertrieb er die Feinde aus dem Kupatal.",
      "prica": "Petar Klepac ist der Held des Tals der Kupa und Čabranka an der Grenze zwischen Kroatien und Slowenien. Der Sage nach war er ein schwacher Hirte, bis ihm eine übernatürliche Kraft die Stärke gab, Bäume auszureißen und die schwersten Lasten zu heben. Als die Türken das Tal angriffen, schlug er sie und jagte sie davon. Die Geschichte lebt auf beiden Seiten der Grenze weiter, darum nennt man ihn den Helden mit zwei Heimaten; seine Statue steht in Mali Lug."
+    }
+   },
+   "pitanje": {
+    "tocno": 2,
+    "hr": {
+     "p": "Što je Petar Klepac čupao iz zemlje?",
+     "o": [
+      "mrkve",
+      "kamenje",
+      "stabla"
+     ]
+    },
+    "en": {
+     "p": "What did Petar Klepac pull out of the ground?",
+     "o": [
+      "carrots",
+      "stones",
+      "trees"
+     ]
+    },
+    "de": {
+     "p": "Was riss Petar Klepac aus der Erde?",
+     "o": [
+      "Karotten",
+      "Steine",
+      "Bäume"
+     ]
     }
    }
   },
@@ -95,6 +149,33 @@
      "kratko": "Die Höhle Vrelo entdeckten Arbeiter in den 1950er-Jahren zufällig beim Bau des Bajer-Sees. Sie ist zwischen 3,5 und 4 Millionen Jahre alt.",
      "prica": "Als in den 1950er-Jahren bei Fužine der Bajer-See gebaut wurde, stießen Arbeiter zufällig auf einen Eingang in die Unterwelt. So wurde die Höhle Vrelo entdeckt, zwischen 3,5 und 4 Millionen Jahre alt, mit etwa 300 Metern Gängen. Wegen ihrer Schönheit nennt man sie „Postojna im Kleinen“, und das ganze Jahr über herrschen darin 8 °C. Sie ist völlig eben und ohne Stufen, sodass alle sie besuchen können, von den Kleinsten bis zu den Ältesten."
     }
+   },
+   "pitanje": {
+    "tocno": 0,
+    "hr": {
+     "p": "Koliko je stupnjeva u špilji Vrelo cijele godine?",
+     "o": [
+      "8 °C",
+      "18 °C",
+      "28 °C"
+     ]
+    },
+    "en": {
+     "p": "What is the temperature in Vrelo cave all year round?",
+     "o": [
+      "8 °C",
+      "18 °C",
+      "28 °C"
+     ]
+    },
+    "de": {
+     "p": "Wie warm ist es in der Höhle Vrelo das ganze Jahr?",
+     "o": [
+      "8 °C",
+      "18 °C",
+      "28 °C"
+     ]
+    }
    }
   },
   {
@@ -122,6 +203,33 @@
      "mjesto": "Geschichten aus dem Gorski kotar",
      "kratko": "Der Malik ist ein kleiner Nachtgeist mit roter Mütze aus alten Geschichten des Gorski kotar. Nachts schleicht er leise um die Häuser, und am Herd erzählte man von ihm.",
      "prica": "In den Geschichten, die man sich im Gorski kotar am Herd erzählte, lebt neben Hexen, Feen und kleinen Werwölfen auch der Malik. In der kroatischen Überlieferung heißt er auch Tintilinić: ein kleiner Geist mit roter Mütze, der nachts leise die Häuser besucht. Auf dem Untersetzer begegnen wir ihm mit einer Laterne in der Hand vor einem Haus mit erleuchtetem Fenster."
+    }
+   },
+   "pitanje": {
+    "tocno": 1,
+    "hr": {
+     "p": "Kakvu kapicu nosi malik?",
+     "o": [
+      "plavu",
+      "crvenu",
+      "zelenu"
+     ]
+    },
+    "en": {
+     "p": "What colour is the malik's cap?",
+     "o": [
+      "blue",
+      "red",
+      "green"
+     ]
+    },
+    "de": {
+     "p": "Welche Farbe hat die Mütze des Malik?",
+     "o": [
+      "blau",
+      "rot",
+      "grün"
+     ]
     }
    }
   },
@@ -153,6 +261,33 @@
      "mjesto": "Risnjak",
      "kratko": "Der Risnjak ist wohl nach dem Luchs (ris) benannt, dem geheimnisvollen Tier der Wälder des Gorski kotar. Seit 1974 lebt der Luchs wieder in seinen Wäldern.",
      "prica": "Das Risnjak-Massiv, nach dem auch der Nationalpark benannt ist, hat seinen Namen wahrscheinlich vom Luchs (kroatisch ris). Nach einer anderen Deutung stammt der Name vom Wort „risje“, wie man hier eine Grasart nennt. Der Luchs war aus der Gegend verschwunden, doch seit 1974 lebt er wieder in ihren Wäldern. Als vor Kurzem ein neuer Luchs aus Rumänien gebracht wurde, schlugen Jäger und Einheimische die Namen Grof (Graf) oder Furman vor, das Wort des Gorski kotar für Kutscher."
+    }
+   },
+   "pitanje": {
+    "tocno": 2,
+    "hr": {
+     "p": "Koje godine su se risovi vratili u šume Risnjaka?",
+     "o": [
+      "1874.",
+      "1924.",
+      "1974."
+     ]
+    },
+    "en": {
+     "p": "In which year did the lynx return to the Risnjak forests?",
+     "o": [
+      "1874",
+      "1924",
+      "1974"
+     ]
+    },
+    "de": {
+     "p": "In welchem Jahr kam der Luchs in die Wälder des Risnjak zurück?",
+     "o": [
+      "1874",
+      "1924",
+      "1974"
+     ]
     }
    }
   },
@@ -186,6 +321,33 @@
      "kratko": "Die Alten in Čabar erzählen von einem geheimen Gang vom Schloss der Zrinski bis zum Felsen Tropetar. Aufzeichnungen gibt es keine, doch die Geschichte lebt.",
      "prica": "Das Schloss in Čabar ließ Petar Zrinski im 17. Jahrhundert errichten. Nach den Erzählungen alter Einheimischer führte aus dem Erdgeschoss ein geheimer Gang bis zum Felsen Tropetar oberhalb des Ortes, wo er einen Notausgang hatte. Über den Tunnel gibt es keine Aufzeichnungen, nur die Berichte alter Einwohner von Čabar. Man sagt, darin seien alte Waffenteile gefunden worden; der Eingang ist aus Sicherheitsgründen zugemauert."
     }
+   },
+   "pitanje": {
+    "tocno": 0,
+    "hr": {
+     "p": "Do čega je vodio tajni prolaz iz kaštela?",
+     "o": [
+      "do stijene Tropetar",
+      "do jezera",
+      "do mora"
+     ]
+    },
+    "en": {
+     "p": "Where did the secret passage from the castle lead?",
+     "o": [
+      "to Tropetar rock",
+      "to a lake",
+      "to the sea"
+     ]
+    },
+    "de": {
+     "p": "Wohin führte der geheime Gang aus dem Schloss?",
+     "o": [
+      "zum Felsen Tropetar",
+      "zu einem See",
+      "ans Meer"
+     ]
+    }
    }
   },
   {
@@ -213,6 +375,33 @@
      "naslov": "Fužine – Bajer-See",
      "mjesto": "Fužine",
      "prica": "Den Bajer-See gab es nicht schon immer. Er entstand 1952, als das Tal der Ličanka mit einem Damm abgeriegelt wurde, um Wasser für die Wasserkraftwerke des Vinodol-Systems zu sammeln. Beim Bau wurde auch die Höhle Vrelo entdeckt, die man heute mitten im Ort besichtigen kann. Heute ist der Bajer ein beliebter Ort für Spaziergänge rund um den See, zum Angeln und Bootfahren."
+    }
+   },
+   "pitanje": {
+    "tocno": 1,
+    "hr": {
+     "p": "Kako se zove rijeka koju su pregradili da nastane Bajer?",
+     "o": [
+      "Kupa",
+      "Ličanka",
+      "Dobra"
+     ]
+    },
+    "en": {
+     "p": "Which river was dammed to create Lake Bajer?",
+     "o": [
+      "Kupa",
+      "Ličanka",
+      "Dobra"
+     ]
+    },
+    "de": {
+     "p": "Welcher Fluss wurde für den Bajer-See gestaut?",
+     "o": [
+      "Kupa",
+      "Ličanka",
+      "Dobra"
+     ]
     }
    }
   },
@@ -243,6 +432,33 @@
      "mjesto": "Lokve",
      "prica": "Der Lokvarsko-See, der größte im Gorski kotar, wurde zwischen 1952 und 1955 von jungen Freiwilligen in Arbeitseinsätzen gebaut – am Damm arbeiteten mehr als 20.000 Menschen. Deshalb hieß er lange Jugendsee. Sein Wasser treibt Wasserkraftwerke an, und etwa alle zwanzig Jahre wird der See zur Wartung des Damms abgelassen; dann kann man sogar über seinen Grund spazieren. Am Damm steht das renovierte Haus des Dammwärters, heute ein Ort für Treffen und Veranstaltungen, und nördlich des Sees beginnen die Gipfel des Risnjak."
     }
+   },
+   "pitanje": {
+    "tocno": 2,
+    "hr": {
+     "p": "Kako se Lokvarsko jezero dugo zvalo?",
+     "o": [
+      "Medvjeđe jezero",
+      "Ledeno jezero",
+      "Omladinsko jezero"
+     ]
+    },
+    "en": {
+     "p": "What was Lake Lokve called for a long time?",
+     "o": [
+      "Bear Lake",
+      "Ice Lake",
+      "Youth Lake"
+     ]
+    },
+    "de": {
+     "p": "Wie hieß der Lokvarsko-See lange Zeit?",
+     "o": [
+      "Bärensee",
+      "Eissee",
+      "Jugendsee"
+     ]
+    }
    }
   },
   {
@@ -271,6 +487,33 @@
      "naslov": "Delnice – Louisenstraße",
      "mjesto": "Delnice",
      "prica": "Durch Delnice führt die Lujzijana (Louisenstraße), die zwischen 1803 und 1811 von Rijeka nach Karlovac gebaut wurde. Die Trasse plante Baron Filip Vukasović, der vor der Fertigstellung starb. Etwa acht Meter breit und ohne steile Anstiege, war sie die kürzeste und eine der modernsten Straßen der Monarchie. Entlang der Straße entstanden Herbergen, Pferdewechselstationen und Gasthäuser, und Delnice wurde zu einer wichtigen Station für die Kutschen vom Meer ins Landesinnere."
+    }
+   },
+   "pitanje": {
+    "tocno": 0,
+    "hr": {
+     "p": "Čime se nekad putovalo Lujzijanom kroz Delnice?",
+     "o": [
+      "kočijama",
+      "podmornicama",
+      "balonima"
+     ]
+    },
+    "en": {
+     "p": "How did people once travel the Lujzijana through Delnice?",
+     "o": [
+      "by coach",
+      "by submarine",
+      "by balloon"
+     ]
+    },
+    "de": {
+     "p": "Womit reiste man früher auf der Lujzijana durch Delnice?",
+     "o": [
+      "mit Kutschen",
+      "mit U-Booten",
+      "mit Ballons"
+     ]
     }
    }
   },
@@ -302,6 +545,33 @@
      "mjesto": "Čabar",
      "prica": "Als in der Gegend um Čabar Eisenerz gefunden wurde, baute Petar Zrinski in nur neun Jahren ein Schloss, Schmieden und Unterkünfte für die Bergleute; 1651 waren die Arbeiten abgeschlossen. Es waren die ersten größeren Eisenhütten Kroatiens, und geschmiedetes Werkzeug wurde über den Hafen von Bakar ausgeführt. Das Schloss steht noch heute im Ortszentrum: Es beherbergt eine Heimatsammlung, eine Galerie des Malers Vilim Svečnjak und das Interpretationszentrum „Auf den Wegen der Frankopanen“. Mit ihm ist auch die Geschichte vom geheimen Gang zum Felsen Tropetar verbunden."
     }
+   },
+   "pitanje": {
+    "tocno": 1,
+    "hr": {
+     "p": "Koju su rudu pronašli u čabarskom kraju?",
+     "o": [
+      "zlatnu",
+      "željeznu",
+      "srebrnu"
+     ]
+    },
+    "en": {
+     "p": "Which ore was found around Čabar?",
+     "o": [
+      "gold",
+      "iron",
+      "silver"
+     ]
+    },
+    "de": {
+     "p": "Welches Erz fand man in der Gegend um Čabar?",
+     "o": [
+      "Gold",
+      "Eisen",
+      "Silber"
+     ]
+    }
    }
   },
   {
@@ -331,6 +601,33 @@
      "naslov": "Brod na Kupi – die Kupa",
      "mjesto": "Brod na Kupi",
      "prica": "Brod na Kupi liegt im Tal der oberen Kupa, die hier die Grenze zu Slowenien bildet. Im 15. Jahrhundert hatten die Frankopanen am Fluss eine hölzerne Burg, und 1651 errichtete Petar Zrinski an derselben Stelle ein steinernes Schloss. Heute zeigt dort das Naturkundemuseum Rijeka die Ausstellung „Wildnis mit Meerblick“, dazu kommt das Interpretationszentrum „Auf den Wegen der Frankopanen“. Die Kupa ist sauber und kalt, ihre Quelle liegt im Nationalpark Risnjak."
+    }
+   },
+   "pitanje": {
+    "tocno": 2,
+    "hr": {
+     "p": "S kojom državom Kupa ovdje čini granicu?",
+     "o": [
+      "s Italijom",
+      "s Mađarskom",
+      "sa Slovenijom"
+     ]
+    },
+    "en": {
+     "p": "Which country does the Kupa form the border with here?",
+     "o": [
+      "Italy",
+      "Hungary",
+      "Slovenia"
+     ]
+    },
+    "de": {
+     "p": "Zu welchem Land bildet die Kupa hier die Grenze?",
+     "o": [
+      "Italien",
+      "Ungarn",
+      "Slowenien"
+     ]
     }
    }
   },
@@ -363,6 +660,33 @@
      "mjesto": "Skrad",
      "prica": "Zeleni vir ist eine kräftige Quelle am Grund einer Höhle, unter einer hohen Felswand, über die ein etwa 70 Meter hoher Wasserfall stürzt. Als Ausflugsziel wird er schon 1884 erwähnt, und 1921 wurde unterhalb das Wasserkraftwerk Zeleni vir gebaut – das erste im Gorski kotar, das bis heute in Betrieb ist. Seit 1962 ist das Gebiet ein geschütztes geomorphologisches Reservat. Mehrere Wege führen von Skrad zur Quelle; prüfe vor dem Aufbruch, welche geöffnet sind."
     }
+   },
+   "pitanje": {
+    "tocno": 0,
+    "hr": {
+     "p": "Koliko je otprilike visok slap kod Zelenog vira?",
+     "o": [
+      "70 metara",
+      "7 metara",
+      "700 metara"
+     ]
+    },
+    "en": {
+     "p": "About how high is the waterfall at Zeleni vir?",
+     "o": [
+      "70 metres",
+      "7 metres",
+      "700 metres"
+     ]
+    },
+    "de": {
+     "p": "Wie hoch ist der Wasserfall beim Zeleni vir ungefähr?",
+     "o": [
+      "70 Meter",
+      "7 Meter",
+      "700 Meter"
+     ]
+    }
    }
   },
   {
@@ -390,6 +714,33 @@
      "naslov": "Vrbovsko – Kamačnik-Schlucht",
      "mjesto": "Vrbovsko",
      "prica": "Der Kamačnik ist ein nur 3,2 Kilometer langer Bergbach, der sich doch eine Schlucht voller kleiner Wasserfälle, Gumpen und Grün in den Kalkstein aus der Jurazeit gegraben hat. Er entspringt unter den Felsen und mündet beim Bahnhof Vrbovsko in die Dobra. Seit 2002 ist er geschützte Landschaft, und am Bach entlang führt ein Weg mit kleinen Holzbrücken, gut geeignet auch für Familien mit Kindern."
+    }
+   },
+   "pitanje": {
+    "tocno": 1,
+    "hr": {
+     "p": "U koju se rijeku ulijeva Kamačnik?",
+     "o": [
+      "u Kupu",
+      "u Dobru",
+      "u Ličanku"
+     ]
+    },
+    "en": {
+     "p": "Which river does the Kamačnik flow into?",
+     "o": [
+      "the Kupa",
+      "the Dobra",
+      "the Ličanka"
+     ]
+    },
+    "de": {
+     "p": "In welchen Fluss mündet der Kamačnik?",
+     "o": [
+      "in die Kupa",
+      "in die Dobra",
+      "in die Ličanka"
+     ]
     }
    }
   },
@@ -420,6 +771,33 @@
      "mjesto": "Mrkopalj",
      "prica": "Südöstlich von Mrkopalj, mitten in der Velika Kapela, ragen aus dem Buchen-Tannen-Wald weiße Kalktürme und seltsam geformte Felsen empor. Die Bijele und Samarske stijene sind seit 1985 ein strenges Naturreservat und neben den Hajdučki und Rožanski kukovi im Velebit die einzigen strengen Reservate Kroatiens – Orte, an denen die Natur fast unberührt ist. Man darf nur auf markierten Wegen dorthin, und der Aufstieg ist kein leichter Spaziergang: Gute Schuhe, Wasser und Kondition sind nötig."
     }
+   },
+   "pitanje": {
+    "tocno": 2,
+    "hr": {
+     "p": "Kojim se stazama smije ići do Bijelih stijena?",
+     "o": [
+      "bilo kojima",
+      "samo noću",
+      "samo označenima"
+     ]
+    },
+    "en": {
+     "p": "Which trails may you use to reach Bijele stijene?",
+     "o": [
+      "any of them",
+      "only at night",
+      "only waymarked ones"
+     ]
+    },
+    "de": {
+     "p": "Auf welchen Wegen darf man zu den Bijele stijene?",
+     "o": [
+      "auf allen",
+      "nur nachts",
+      "nur auf markierten"
+     ]
+    }
    }
   },
   {
@@ -448,6 +826,33 @@
      "naslov": "Ravna Gora – Heidelbeeren",
      "mjesto": "Ravna Gora",
      "prica": "Die wilde Heidelbeere ist fast ein Symbol von Ravna Gora – in der örtlichen Mundart heißt sie „barunica“. Jeden Sommer feiert Ravna Gora ein Heidelbeerfest mit einem Markt für heimische Produkte, Verkostungen und Heidelbeerstrudel. Der Verein Plodovi gorja (Früchte der Berge) bewahrt das Wissen über Waldfrüchte und Heilkräuter, und der Lehrpfad Plodovi gorja auf dem Suhi vrh beginnt nicht weit vom Ortszentrum."
+    }
+   },
+   "pitanje": {
+    "tocno": 0,
+    "hr": {
+     "p": "Što je u Ravnoj Gori „barunica”?",
+     "o": [
+      "borovnica",
+      "kruška",
+      "orah"
+     ]
+    },
+    "en": {
+     "p": "What is a “barunica” in Ravna Gora?",
+     "o": [
+      "a blueberry",
+      "a pear",
+      "a walnut"
+     ]
+    },
+    "de": {
+     "p": "Was ist in Ravna Gora eine „barunica“?",
+     "o": [
+      "eine Heidelbeere",
+      "eine Birne",
+      "eine Walnuss"
+     ]
     }
    }
   }
