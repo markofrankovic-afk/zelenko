@@ -1,0 +1,107 @@
+{
+ "izdano": "2026-12-22T16:12:52Z",
+ "stanje": [
+  {
+   "id": "zeleni-vir",
+   "razina": "upozorenje",
+   "provjereno": "2026-12-13",
+   "ref": "V11",
+   "tekst": {
+    "hr": {
+     "naslov": "Zeleni vir i Vražji prolaz: zatvoreno preko zime",
+     "opis": "Izletište ne radi do proljeća; datum otvaranja objavljuje zelenivir.com.hr. Kad radi, do ulaza se ide pješice jer je cesta zatvorena za aute, a za Vražji prolaz obavezna je kaciga."
+    },
+    "en": {
+     "naslov": "Zeleni vir and Vražji prolaz: closed for the winter",
+     "opis": "The site is closed until spring; zelenivir.com.hr announces the opening date. When it's open, you walk to the entrance because the road is closed to cars, and a helmet is required for Vražji prolaz."
+    },
+    "de": {
+     "naslov": "Zeleni vir und Vražji prolaz: im Winter geschlossen",
+     "opis": "Das Ausflugsziel ist bis zum Frühjahr geschlossen; den Öffnungstermin gibt zelenivir.com.hr bekannt. Wenn geöffnet ist, geht man zu Fuß zum Eingang, weil die Straße für Autos gesperrt ist, und für den Vražji prolaz ist ein Helm Pflicht."
+    }
+   }
+  },
+  {
+   "id": "zimske-ceste",
+   "razina": "upozorenje",
+   "provjereno": "2026-12-22",
+   "ref": null,
+   "od": "11-15",
+   "do": "04-15",
+   "tekst": {
+    "hr": {
+     "naslov": "Ceste zimi: obavezna zimska oprema",
+     "opis": "Vrijedi od 15. 11. do 15. 4. na zimskim dionicama. Kad snijega ima puno, zabrane su česte na cestama Vrbovsko – Ravna Gora – Kupjak, Hreljin – Fužine – Vrata i Sopač – Mrkopalj – Tuk. Prije puta provjeri HAK."
+    },
+    "en": {
+     "naslov": "Winter roads: winter equipment required",
+     "opis": "Applies from 15 November to 15 April on winter road sections. In heavy snow, restrictions are common on the Vrbovsko – Ravna Gora – Kupjak, Hreljin – Fužine – Vrata and Sopač – Mrkopalj – Tuk roads. Check HAK before you drive."
+    },
+    "de": {
+     "naslov": "Straßen im Winter: Winterausrüstung Pflicht",
+     "opis": "Gilt vom 15. November bis 15. April auf Winterabschnitten. Bei viel Schnee gibt es oft Sperren auf den Straßen Vrbovsko – Ravna Gora – Kupjak, Hreljin – Fužine – Vrata und Sopač – Mrkopalj – Tuk. Prüfe vor der Fahrt den HAK."
+    }
+   }
+  },
+  {
+   "id": "cesta-jasenak",
+   "razina": "upozorenje",
+   "provjereno": "2026-10-23",
+   "ref": "S08",
+   "tekst": {
+    "hr": {
+     "naslov": "Šumska cesta Mrkopalj – Jasenak",
+     "opis": "Prilaz Bijelim stijenama. Sa snijegom se zatvara, obično od prosinca do travnja ili svibnja."
+    },
+    "en": {
+     "naslov": "Mrkopalj – Jasenak forest road",
+     "opis": "Access to Bijele stijene. Closed when there's snow, usually from December to April or May."
+    },
+    "de": {
+     "naslov": "Forststraße Mrkopalj – Jasenak",
+     "opis": "Zugang zu den Bijele stijene. Bei Schnee gesperrt, meist von Dezember bis April oder Mai."
+    }
+   }
+  },
+  {
+   "id": "kuzelj",
+   "razina": "upozorenje",
+   "provjereno": "2026-12-22",
+   "ref": "V03",
+   "tekst": {
+    "hr": {
+     "naslov": "Kuželj: gradi se obilaznica",
+     "opis": "Gradilište zimi miruje, a radovi se nastavljaju na proljeće. Na cesti uz Kupu moguća je regulacija prometa."
+    },
+    "en": {
+     "naslov": "Kuželj: bypass under construction",
+     "opis": "The site is idle in winter and work resumes in spring. Traffic control is possible on the road along the Kupa."
+    },
+    "de": {
+     "naslov": "Kuželj: Umgehungsstraße im Bau",
+     "opis": "Im Winter ruht die Baustelle, im Frühjahr geht es weiter. Auf der Straße entlang der Kupa ist mit Verkehrsregelung zu rechnen."
+    }
+   }
+  },
+  {
+   "id": "lov",
+   "razina": "info",
+   "provjereno": null,
+   "ref": null,
+   "tekst": {
+    "hr": {
+     "naslov": "Sezona lova",
+     "opis": "U šumi nosi nešto upadljive boje i drži se markiranih staza."
+    },
+    "en": {
+     "naslov": "Hunting season",
+     "opis": "In the forest, wear something brightly coloured and stay on waymarked trails."
+    },
+    "de": {
+     "naslov": "Jagdsaison",
+     "opis": "Trag im Wald etwas Auffälliges und bleib auf markierten Wegen."
+    }
+   }
+  }
+ ]
+}
