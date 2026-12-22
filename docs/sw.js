@@ -2,9 +2,9 @@
    - Ljuska, tekstovi i podaci (točke, rute): spremljeni unaprijed, uvijek dostupni.
    - Kartice karte (OpenStreetMap) i fontovi: spremaju se dok ih gledaš, s ograničenjem broja.
    - Vremenska prognoza: uvijek s mreže; aplikacija sama čuva zadnju. */
-const VERSION = "gk-v0.18.0";
+const VERSION = "gk-v0.18.1";
 const SHELL = ["./", "index.html", "app.js", "put.js", "manifest.webmanifest",
-  "i18n/hr.json", "i18n/en.json", "i18n/de.json", "privatnost.html", "data/tocke.json", "data/rute.json", "data/kategorije.json", "data/danas.json", "data/podloga.json", "data/slike.json", "data/usluge.json", "data/putovnica.json", "data/info.json", "data/specijaliteti.json", "data/rute_bicikl.json", "data/rute_planinarske.json", "data/izleti.json", "data/sezone.json", "data/mreza.json", "data/lynx.json",
+  "i18n/hr.json", "i18n/en.json", "i18n/de.json", "privatnost.html", "data/tocke.json", "data/rute.json", "data/kategorije.json", "data/danas.json", "data/podloga.json", "data/slike.json", "data/usluge.json", "data/putovnica.json", "data/info.json", "data/specijaliteti.json", "data/rute_bicikl.json", "data/rute_planinarske.json", "data/izleti.json", "data/sezone.json", "data/mreza.json", "data/lynx.json", "data/price.json", "p/index.html",
   "vendor/leaflet.js", "vendor/leaflet.css", "vendor/maplibre-gl.js", "vendor/maplibre-gl.css", "vendor/leaflet-maplibre-gl.js", "karta.js", "karta/popis.json", "vendor/images/layers.png", "vendor/images/marker-icon.png", "vendor/images/marker-shadow.png",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/favicon-64.png", "icons/maskable-512.png"];
 const LIMITS = { "gk-tiles": 4000, "gk-tiles-t": 4000, "gk-fonts": 40, "gk-foto": 600 };
@@ -62,10 +62,12 @@ async function tileSWR(e, req) {
   return hit;
 }
 /* podaci: s mreže kad ima signala (svježe izmjene), inače iz spremljenog */
-async function networkFirst(req) {
-  const c = await caches.open(VERSION);
-  try { const res = await fetch(req); if (res.ok) c.put(req, res.clone()); return res; }
-  catch (e) { return (await c.match(req, { ignoreSearch: true })) || Response.error(); }
+const CEKAJ = 2500;   /* slab signal u šumi: veza postoji, ali ne odgovara. Nakon ovoliko ms uzmi spremljeno, a svježe spremi u pozadini */
+async function networkFirst(e, req) {
+  const c = await caches.open(VERSION), hit = await c.match(req, { ignoreSearch: true });
+  const mreza = fetch(req).then(res => { if (res.ok) c.put(req, res.clone()); return res; });
+  if (!hit) return mreza.catch(() => Response.error());
+  return Promise.race([mreza.catch(() => hit), new Promise(r => setTimeout(() => r(hit), CEKAJ))]);
 }
 
 self.addEventListener("fetch", e => {
@@ -77,9 +79,9 @@ self.addEventListener("fetch", e => {
   if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") { e.respondWith(cacheFirst(req, "gk-fonts")); return; }
   /* vlastita karta: pločice se čuvaju trajno (nova izrada ima novi ?v=), popis s mreže */
   if (url.origin === location.origin && url.pathname.includes("/karta/") && !url.pathname.endsWith("popis.json")) { e.respondWith(cacheFirst(req, "gk-karta")); return; }
-  if (url.origin === location.origin && (url.pathname.includes("/data/") || url.pathname.endsWith("popis.json") || url.pathname.includes("/i18n/"))) { e.respondWith(networkFirst(req)); return; }
+  if (url.origin === location.origin && (url.pathname.includes("/data/") || url.pathname.endsWith("popis.json") || url.pathname.includes("/i18n/"))) { e.respondWith(networkFirst(e, req)); return; }
   if (url.origin === location.origin) {
-    e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).then(res => {
+    e.respondWith(caches.match(url.pathname.endsWith("/p/") ? new URL("p/index.html", self.registration.scope).href : req, { ignoreSearch: true }).then(hit => hit || fetch(req).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
       return res;
     }).catch(() => caches.match("index.html"))));

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Goranske priče – Zelenko</title>
+<meta name="description" content="Priče s podmetača Goranske priče i Goranske šindre: Gorski kotar, njegova mjesta i predaje.">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&family=Merriweather:ital@0;1&display=swap">
+<style>
+/* Stranica na koju vode QR kodovi s podmetača i šindri: p/?<oznaka>. Radi u svakom pregledniku, bez aplikacije. */
+:root{--zelena:#15803D;--tamna:#0B4F26;--papir:#F6F1E7;--drvo:#E7D3B0;--smeda:#6B4423;--ink:#22201B;--ink2:#4A4238;--linija:#D9C9AC}
+@media (prefers-color-scheme: dark){:root{--papir:#1A1712;--drvo:#2C251C;--smeda:#D9B48A;--ink:#EFE8DC;--ink2:#C9BFAE;--linija:#3D3428}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papir);color:var(--ink);font:18px/1.65 Barlow,system-ui,sans-serif}
+header{background:var(--tamna);color:#fff;padding:14px max(16px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:12px}
+header a{color:#fff;text-decoration:none;font:700 1.35rem "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.04em}
+.jez{display:flex;gap:6px} .jez button{font:600 14px Barlow,sans-serif;border:1px solid #fff8;background:none;color:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;min-height:34px}
+.jez button[aria-pressed=true]{background:#fff;color:var(--tamna)}
+main{max-width:640px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left)) 56px}
+.serija{font:600 15px Barlow,sans-serif;color:var(--smeda)}
+h1{font:400 clamp(2rem,7vw,2.8rem)/1.15 Merriweather,Georgia,serif;margin:6px 0 2px}
+.mjesto{margin:0 0 22px;color:var(--ink2)}
+.kratko{font:italic 1.08rem/1.6 Merriweather,Georgia,serif;margin:0 0 20px;padding:16px 18px;background:var(--drvo);border-radius:14px}
+.prica{margin:0 0 26px;font-size:1.1rem}
+.gumbi{display:grid;gap:12px;margin:0 0 28px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:14px;font:600 1.05rem Barlow,sans-serif;text-decoration:none;padding:0 16px;text-align:center}
+.btn.glavni{background:var(--zelena);color:#fff} .btn.drugi{border:2px solid var(--ink);color:var(--ink)}
+.btn:focus-visible,.jez button:focus-visible,a:focus-visible{outline:3px solid var(--zelena);outline-offset:2px}
+.izvori{font-size:.92rem;color:var(--ink2);border-top:1px solid var(--linija);padding-top:14px;margin-bottom:28px;overflow-wrap:anywhere}
+.izvori a{color:inherit}
+h2{font:700 1.5rem "Barlow Condensed","Arial Narrow",sans-serif;margin:0 0 10px}
+.sve{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+.sve a{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--linija);color:var(--ink);text-decoration:none}
+.sve a span{color:var(--ink2);font-size:.92rem;text-align:right}
+.sve a[aria-current]{font-weight:600}
+.nema{padding:40px 0}
+</style>
+</head>
+<body>
+<header><a href="../">ZELENKO</a><div class="jez"><button data-j="hr">HR</button><button data-j="en">EN</button><button data-j="de">DE</button></div></header>
+<main id="m"><p class="nema" data-t="ucitavam"></p></main>
+<script>
+const T = {
+ hr: { ucitavam: "Učitavam priču…", podmetaci: "Goranske priče · podmetač", sindra: "Goranska šindra", oboje: "Goranske priče · Goranska šindra", zelenko: "Pokaži na karti u Zelenku", otvori: "Otvori Zelenka", preuzmi: "Preuzmi Zelenka", autor: "Tekst", prijevod: "", izvori: "Izvori", sve: "Sve priče", nema: "Ova priča ne postoji. Pogledaj sve priče ispod.", greska: "Priča se nije učitala. Provjeri vezu i pokušaj ponovno." },
+ en: { ucitavam: "Loading the story…", podmetaci: "Gorski kotar Tales · coaster", sindra: "Gorski kotar Shingle", oboje: "Gorski kotar Tales · Gorski kotar Shingle", zelenko: "Show on the map in Zelenko", otvori: "Open Zelenko", preuzmi: "Get Zelenko", autor: "Text", prijevod: "translated by Zelenko", izvori: "Sources", sve: "All stories", nema: "This story doesn't exist. See all stories below.", greska: "The story didn't load. Check your connection and try again." },
+ de: { ucitavam: "Geschichte wird geladen…", podmetaci: "Geschichten aus dem Gorski kotar · Untersetzer", sindra: "Schindel aus dem Gorski kotar", oboje: "Geschichten aus dem Gorski kotar · Schindel", zelenko: "In Zelenko auf der Karte zeigen", otvori: "Zelenko öffnen", preuzmi: "Zelenko laden", autor: "Text", prijevod: "übersetzt von Zelenko", izvori: "Quellen", sve: "Alle Geschichten", nema: "Diese Geschichte gibt es nicht. Unten findest du alle Geschichten.", greska: "Die Geschichte wurde nicht geladen. Prüfe die Verbindung und versuche es erneut." }
+};
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+let oznaka = (new URLSearchParams(location.search).get("id") || decodeURIComponent(location.search.slice(1).split("&")[0] || "")).toLowerCase().trim();
+let J = "hr", D = null;
+let NOVI = false;   /* ima li uz ovu stranicu i Zelenko s pričama (0.22+) te preuzmi.html; dok je na webu starija verzija, gumbi se prilagode */
+try { J = localStorage.getItem("gk-p-jezik") || ""; } catch (e) {}
+if (!T[J]) { const pj = (navigator.languages || [navigator.language || "hr"]).map(x => x.slice(0, 2).toLowerCase()); J = pj.find(x => ["hr", "bs", "sr"].includes(x)) ? "hr" : pj.find(x => x === "de" || x === "en") || "en"; }
+const tx = p => p.tekst[J] || p.tekst.hr;
+function crtaj() {
+  document.documentElement.lang = J;
+  document.querySelectorAll("[data-j]").forEach(b => b.setAttribute("aria-pressed", b.dataset.j === J));
+  const m = document.getElementById("m"), L = T[J];
+  if (!D) { m.innerHTML = `<p class="nema">${esc(L.ucitavam)}</p>`; return; }
+  const id = D.qr[oznaka], p = D.price.find(x => x.id === id);
+  const sve = `<h2>${esc(L.sve)}</h2><ul class="sve">${D.price.map(x => `<li><a href="?${esc(x.id)}"${x === p ? ' aria-current="page"' : ""}>${esc(tx(x).naslov)}<span>${esc(tx(x).mjesto)}</span></a></li>`).join("")}</ul>`;
+  if (!p) { m.innerHTML = `<p class="nema">${esc(L.nema)}</p>${sve}`; document.title = "Goranske priče – Zelenko"; return; }
+  const x = tx(p);
+  document.title = x.naslov + " – Zelenko";
+  const izv = p.izvori.map(s => /^https?:\/\//.test(s) ? `<a href="${esc(s)}" rel="noopener">${esc(s.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a>` : esc(s)).join(" · ");
+  m.innerHTML = `<div class="serija">${esc(L[p.serija])}</div>
+    <h1>${esc(x.naslov)}</h1><p class="mjesto">${esc(x.mjesto)}</p>
+    ${x.kratko ? `<p class="kratko">${esc(x.kratko)}</p>` : ""}
+    ${x.prica.split(/\n+/).map(s => `<p class="prica">${esc(s)}</p>`).join("")}
+    <div class="gumbi"><a class="btn glavni" href="../#prica/${esc(p.id)}">${esc(p.refs.length && NOVI ? L.zelenko : L.otvori)}</a>${NOVI ? `<a class="btn drugi" href="../preuzmi.html">${esc(L.preuzmi)}</a>` : ""}</div>
+    <div class="izvori">${esc(L.autor)}: ${esc(D.autor)}${J !== "hr" ? ", " + esc(L.prijevod) : ""}<br>${esc(L.izvori)}: ${izv}</div>
+    ${sve}`;
+}
+document.querySelector(".jez").onclick = e => { const b = e.target.closest("[data-j]"); if (!b) return; J = b.dataset.j; try { localStorage.setItem("gk-p-jezik", J); } catch (er) {} crtaj(); };
+document.getElementById("m").addEventListener("click", e => {   /* priče s popisa otvaraju se bez ponovnog učitavanja */
+  const a = e.target.closest('a[href^="?"]'); if (!a || !D) return;
+  e.preventDefault(); oznaka = a.getAttribute("href").slice(1);
+  try { history.pushState(null, "", "?" + oznaka); } catch (er) {}
+  crtaj(); scrollTo(0, 0);
+});
+addEventListener("popstate", () => { oznaka = location.search.slice(1).toLowerCase(); crtaj(); });
+crtaj();
+fetch("../preuzmi.html", { method: "HEAD" }).then(r => r.ok, () => false).then(ok => { if (ok) { NOVI = true; if (D) crtaj(); } });
+fetch("../data/price.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => { D = d; crtaj(); })
+  .catch(() => { document.getElementById("m").innerHTML = `<p class="nema">${esc(T[J].greska)}</p>`; });
+</script>
+</body>
+</html>
