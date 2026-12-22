@@ -161,6 +161,8 @@
  "nav_ukljuci_kompas": "Uključi kompas",
  "do_mraka": "Do mraka",
  "mrak": "već je mrak",
+ "strane_svijeta": ["S", "I", "J", "Z"],
+ "memorija_puna": "Memorija je puna. Izvezi i obriši stare rute, pa pokušaj ponovno.",
  "smjerovi": [
   "sjever",
   "sjeveroistok",

@@ -161,6 +161,8 @@
  "nav_ukljuci_kompas": "Kompass einschalten",
  "do_mraka": "Bis zur Dunkelheit",
  "mrak": "schon dunkel",
+ "strane_svijeta": ["N", "O", "S", "W"],
+ "memorija_puna": "Der Speicher ist voll. Exportiere und lösche alte Routen und versuche es dann erneut.",
  "smjerovi": [
   "Norden",
   "Nordosten",

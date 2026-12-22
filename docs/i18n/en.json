@@ -161,6 +161,8 @@
  "nav_ukljuci_kompas": "Turn on compass",
  "do_mraka": "Until dark",
  "mrak": "already dark",
+ "strane_svijeta": ["N", "E", "S", "W"],
+ "memorija_puna": "Storage is full. Export and delete old routes, then try again.",
  "smjerovi": [
   "north",
   "northeast",

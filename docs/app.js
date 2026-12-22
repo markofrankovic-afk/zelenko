@@ -3,7 +3,7 @@
 "use strict";
 
 const CONFIG = {
-  verzija:"0.22.0",
+  verzija:"0.22.1",
   paket: "hr.frankovic.zelenko",   // Android paket na Google Playu (nakon prvog objavljivanja se ne može mijenjati)
   karta: "https://markofrankovic-afk.github.io/zelenko/karta/",   // pločice karte za aplikaciju s Playa (nisu u paketu)
   jezik: "hr",
@@ -43,8 +43,19 @@ const ic = (n, cls = "ic") => `<svg class="${cls}" aria-hidden="true" viewBox="0
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }   /* false: memorija puna */
 };
+/* ekran ostaje upaljen dok snimaš, pratiš rutu ili te vodi navigacija; preglednik ga otpusti čim odeš iz aplikacije, pa ga tražimo ponovno */
+const EKRAN = { lock: null };
+const ekranTreba = () => !!(SN.stanje && !SN.stanje.pauza) || PR.aktivna || KN.aktivna;
+function ekranProvjeri() {
+  try {
+    if (!ekranTreba()) { if (EKRAN.lock) EKRAN.lock.release().catch(() => {}); EKRAN.lock = null; return; }
+    if (!navigator.wakeLock || document.visibilityState !== "visible" || (EKRAN.lock && !EKRAN.lock.released)) return;
+    navigator.wakeLock.request("screen").then(l => { EKRAN.lock = l; if (!ekranTreba()) ekranProvjeri(); }).catch(() => {});
+  } catch (e) {}
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") ekranProvjeri(); });
 let PRICE = { qr: {}, price: [] }, PBY = {}, PRICE_ZA = {};
 const PRICE_URL = "https://markofrankovic-afk.github.io/zelenko/p/?";   /* adresa iz QR kodova; kad bude domena, ova ostaje i preusmjerava */
 let T = {}, TOCKE = [], BY = {}, RUTE = [], RBY = {}, KAT = {}, DANAS = {}, PODLOGA = null, SLIKE = {}, PUT = { pecati: [], razine: [] }, INFO = {}, SPEC = { specijaliteti: [], izvori: [] }, LYNX = { cinjenice: [] };
@@ -290,8 +301,9 @@ function locate(center) {
       if (!userMarker) { userHalo = L.circle(ll, { radius: S.pos.acc, color: cv("--accent"), weight: 1, fillOpacity: .12 }).addTo(map); userMarker = L.circleMarker(ll, { radius: 9, color: cv("--marker-stroke"), weight: 3, fillColor: cv("--accent"), fillOpacity: 1 }).addTo(map); }
       else { userMarker.setLatLng(ll); userHalo.setLatLng(ll).setRadius(S.pos.acc); }
       if (first && center) map.setView(ll, 14);
-      if (first) renderNear();
-    }, () => toast(t("lokacija_odbijena")), { enableHighAccuracy: true, maximumAge: 10000, timeout: 30000 });
+      if (first || !S.nearPos || hav(S.nearPos, S.pos) > 100) { S.nearPos = S.pos; const nl = $(".near-list"), y = nl ? nl.scrollTop : 0; renderNear(); if (y) $(".near-list").scrollTop = y; }
+    }, e => { toast(t("lokacija_odbijena"));
+      if (e && e.code === 1) { GEO.clearWatch(S.watch); S.watch = null; } }, {   /* odbijeno: sljedeći dodir pokušava ponovno */ enableHighAccuracy: true, maximumAge: 10000, timeout: 30000 });
   } else if (S.pos) map.setView([S.pos.lat, S.pos.lon], Math.max(map.getZoom(), 14));
 }
 $("#btnLoc").addEventListener("click", () => locate(true));
@@ -338,7 +350,7 @@ function lev(a, b, max) {                       /* udaljenost uređivanja s zamj
   }
   return d[a.length][b.length];
 }
-const ZANEMARI = new Set(["u", "na", "i", "kod", "do", "od", "za", "s", "sa", "the", "a"]);
+const ZANEMARI = new Set(["u", "na", "i", "kod", "do", "od", "za", "s", "sa", "gdje", "the", "a", "where", "to", "in", "wo", "zu", "im"]);
 function bodovi(e, tok, krivo, mjesto) {
   const kt = korijen(tok), poc = (lista, x) => lista.some(w => w.startsWith(x));
   /* riječ koja je ime mjesta („Fužine”, „Lokvama”): samo naselje dobiva puni pogodak, ostalo se mjeri kao „u tom mjestu” */
@@ -846,7 +858,8 @@ function navDraw() {
   let mrak = "–"; if (st) { const m = Math.round((st.set - now) / 6e4); mrak = m <= 0 ? t("mrak") : (m >= 60 ? Math.floor(m / 60) + " h " : "") + (m % 60) + " min"; }
   box.innerHTML = `<div class="nav-dist">${here ? esc(t("nav_stigao")) : fmtDist(d)}</div>
     <p style="text-align:center;margin:4px 0 0">${here ? "" : esc(t("nav_smjer", { smjer: dirs[Math.round(b / 45) % 8] || "", stupnjevi: Math.round(b) }))}</p>
-    <div class="compass"><span class="c" style="top:8px;color:var(--sos)">S</span><span class="c" style="bottom:8px">J</span><span class="c" style="left:10px">Z</span><span class="c" style="right:10px">I</span>
+    <div class="compass">${(T.strane_svijeta || ["S", "I", "J", "Z"]).map((s, i) => { /* slova se okreću s mobitelom, a strelica pokazuje cilj */
+        const k = (i * 90 - (NAV.head || 0)) * Math.PI / 180; return `<span class="c" style="left:${(50 + 43 * Math.sin(k)).toFixed(1)}%;top:${(50 - 43 * Math.cos(k)).toFixed(1)}%;transform:translate(-50%,-50%)${i ? "" : ";color:var(--sos)"}">${esc(s)}</span>`; }).join("")}
       <svg viewBox="0 0 100 100" style="transform:rotate(${rel}deg)" role="img" aria-label="${esc(t("vodi_me"))}"><path d="M50 6 L80 88 L50 70 L20 88 Z" fill="${here ? cv("--ok") : cv("--accent")}"/></svg></div>
     <div class="grid2"><div class="card"><span class="eyebrow">${esc(t("do_mraka"))}</span><b style="display:block;font-size:1.15em">${esc(mrak)}</b><span class="small muted">${st ? esc(t("zalazak")) + " " + fmtTime(st.set) : ""}</span></div>
       <div class="card"><span class="eyebrow">GPS</span><b style="display:block;font-size:1.15em">±${Math.round(NAV.pos.acc || 0)} m</b><span class="small muted">${NAV.pos.alt != null ? esc(t("visina", { m: Math.round(NAV.pos.alt) })) : ""}</span></div></div>
@@ -903,7 +916,7 @@ function kartaNav(cilj, naziv) {
   KN.drag = () => { if (KN.pratim) { KN.pratim = false; knPanel(); } };
   map.on("dragstart", KN.drag);
   mreza().catch(() => knPoruka(t("kn_nema_mreze")));
-  mrakStart(); gcEv("navigacija-karta");
+  ekranProvjeri(); mrakStart(); gcEv("navigacija-karta");
 }
 function zavrsiKartaNav() {
   if (!KN.aktivna) return;
@@ -911,7 +924,7 @@ function zavrsiKartaNav() {
   removeEventListener("deviceorientationabsolute", KN.onHead); removeEventListener("deviceorientation", KN.onHead);
   map.off("dragstart", KN.drag); if (KN.sloj) map.removeLayer(KN.sloj);
   Object.assign(KN, { aktivna: false, watch: null, sloj: null, put: null, uMarker: null });
-  $("#v-karta").classList.remove("nav-mode"); $("#navPanel").hidden = true;
+  $("#v-karta").classList.remove("nav-mode"); $("#navPanel").hidden = true; ekranProvjeri();
   renderNear();
 }
 function knPoruka(txt) { KN.poruka = txt; knPanel(); }
@@ -1149,15 +1162,14 @@ function snimGPS() {
   if (!GEO) { toast(t("snim_greska_gps")); return; }
   if (!SN.stanje.od) SN.stanje.od = Date.now();
   SN.watch = GEO.watchPosition(snimTocka, () => toast(t("snim_greska_gps")), { enableHighAccuracy: true, maximumAge: 2000, timeout: 30000 });
-  try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(l => { SN.lock = l; }).catch(() => {}); } catch (e) {}
+  ekranProvjeri();
   clearInterval(SN.tik); SN.tik = setInterval(snimPanel, 15000);
   mrakStart();
 }
 function snimStani() {
   if (SN.watch != null) GEO.clearWatch(SN.watch);
   SN.watch = null; clearInterval(SN.tik);
-  try { if (SN.lock) SN.lock.release(); } catch (e) {}
-  SN.lock = null;
+  setTimeout(ekranProvjeri, 0);
 }
 function snimTocka(pos) {
   const st = SN.stanje; if (!st || st.pauza) return;
@@ -1197,7 +1209,10 @@ function snimZavrsi() {
   if (st.p.length < 2 || st.m < 50) { toast(t("snim_prekratko")); return; }
   const d = new Date(st.start);
   const trag = { id: "t" + st.start, ime: t("snim_ruta", { datum: d.toLocaleDateString(LOC()) + " " + fmtTime(d) }), start: st.start, m: Math.round(st.m), uspon: st.uspon, s: st.trajanje, p: st.p };
-  const sve = store.get("gk-tragovi", []); sve.unshift(trag); store.set("gk-tragovi", sve);
+  const sve = store.get("gk-tragovi", []); sve.unshift(trag);
+  if (!store.set("gk-tragovi", sve)) {   /* memorija puna: snimka se ne smije izgubiti, ostaje pauzirana */
+    st.pauza = true; SN.stanje = st; snimSpremi(); snimCrtaj(); snimPanel(); toast(t("memorija_puna")); return;
+  }
   gcEv("snim-kraj"); toast(t("snim_spremljeno")); openTrag(trag.id);
 }
 function tragGpx(x) {
@@ -1415,7 +1430,7 @@ function openPrica(id) {
   const izv = x.izvori.map(s => /^https?:\/\//.test(s) ? `<a href="${esc(s)}" target="_blank" rel="noopener">${esc(s.replace(/^https?:\/\/(www\.)?/, "").split("/")[0])}</a>` : esc(s)).join(" · ");
   const refs = x.refs.filter(r => BY[r]);
   openSheet(t("price_naslov"), `<div class="stack">
-    <span class="small" style="color:#8A5A2B;font-weight:600">${esc(t("price_serija_" + x.serija))}</span>
+    <span class="small" style="color:var(--amber-ink);font-weight:600">${esc(t("price_serija_" + x.serija))}</span>
     <div><h1 style="margin:0">${esc(z.naslov)}</h1><span class="small muted">${esc(z.mjesto)}</span></div>
     ${z.kratko ? `<p style="margin:0;font-style:italic;background:rgba(138,90,43,.12);padding:12px 14px;border-radius:12px">${esc(z.kratko)}</p>` : ""}
     ${z.prica.split(/\n+/).map(v => `<p style="margin:0;font-size:1.06em">${esc(v)}</p>`).join("")}
@@ -1470,6 +1485,7 @@ function miUredi(id) {
   if (!jePro()) { proNapomena(t("mi_naslov"), "mi_pro"); return; }
   const sv = miSvi(), staro = sv.find(x => x.id === id);
   const iz = staro ? JSON.parse(JSON.stringify(staro)) : { id: "mi" + Date.now(), ime: t("mi_zadano", { n: sv.length + 1 }), nacin: "auto", tocke: [] };
+  iz.tocke = iz.tocke.filter(miMjesto);   /* mjesta koja više ne postoje ne smiju pomaknuti redne brojeve */
   const kandidati = () => [...S.favs.filter(i => BY[i]), ...S.moja.map(m => "m:" + m.id)].filter(r => !iz.tocke.includes(r));
   openSheet(t("mi_naslov"), `<div class="stack" id="miUr"></div>`);
   const crtaj = () => {
@@ -1569,7 +1585,8 @@ function uvozGpx(file) {
     const imeEl = d.querySelector("trk > name, rte > name, metadata > name");
     const ime = ((imeEl && imeEl.textContent) || file.name.replace(/\.gpx$/i, "")).trim().slice(0, 80) || t("gpx_uvezena");
     const trag = { id: "g" + Date.now(), ime, uvezen: true, start: t0 || Date.now(), m: Math.round(m), uspon, s: t0 != null && t1 != null ? Math.round((t1 - t0) / 1000) : 0, p };
-    const sve = store.get("gk-tragovi", []); sve.unshift(trag); store.set("gk-tragovi", sve);
+    const sve = store.get("gk-tragovi", []); sve.unshift(trag);
+    if (!store.set("gk-tragovi", sve)) { toast(t("memorija_puna")); return; }
     if (S.view === "moje") renderMoje();
     gcEv("gpx-uvoz"); toast(t("gpx_uvoz_ok")); openTrag(trag.id);
   }).catch(() => toast(t("gpx_uvoz_greska")));
@@ -1580,28 +1597,31 @@ function pratiKreni(x) {
   pratiKraj(); closeSheet(); go("karta");
   const ll = x.p.map(p => [p[0], p[1]]), kum = [0];
   for (let i = 1; i < ll.length; i++) kum.push(kum[i - 1] + hav({ lat: ll[i - 1][0], lon: ll[i - 1][1] }, { lat: ll[i][0], lon: ll[i][1] }));
-  Object.assign(PR, { aktivna: true, ime: x.ime, ll, kum, izvan: false, sloj: L.layerGroup([L.polyline(ll, { color: cv("--ink"), weight: 8, opacity: .5, interactive: false }), L.polyline(ll, { color: cv("--amber"), weight: 5, interactive: false })]).addTo(map) });
+  Object.assign(PR, { aktivna: true, ime: x.ime, ll, kum, izvan: false, stigao: false, s: 0, bioNaPutu: false, sloj: L.layerGroup([L.polyline(ll, { color: cv("--ink"), weight: 8, opacity: .5, interactive: false }), L.polyline(ll, { color: cv("--amber"), weight: 5, interactive: false })]).addTo(map) });
   map.fitBounds(L.latLngBounds(ll).pad(0.15));
-  locate(false);
-  try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(l => { PR.lock = l; }).catch(() => {}); } catch (e) {}
+  locate(false); ekranProvjeri();
   PR.tik = setInterval(pratiPanel, 3000); pratiPanel(); mrakStart(); gcEv("prati-rutu");
 }
 function pratiKraj() {
   if (!PR.aktivna) return;
   clearInterval(PR.tik); if (PR.sloj) map.removeLayer(PR.sloj);
-  try { if (PR.lock) PR.lock.release(); } catch (e) {}
-  Object.assign(PR, { aktivna: false, sloj: null, lock: null }); $("#pratiPanel").hidden = true;
+  Object.assign(PR, { aktivna: false, sloj: null }); $("#pratiPanel").hidden = true; ekranProvjeri();
 }
-/* najbliža točka na trasi (ravna projekcija, dovoljno točna na ovim udaljenostima) */
+/* najbliža točka na trasi (ravna projekcija, dovoljno točna na ovim udaljenostima). Gdje se trasa preklapa ili vraća
+   na početak (kružne rute), od podjednako bliskih dijelova uzima se onaj najbliži dosad prijeđenom putu (PR.s). */
 function pratiNaTrasi(pos) {
-  const kx = 111320 * Math.cos(pos.lat * Math.PI / 180), ky = 110540; let best = { d: Infinity, s: 0 };
+  const kx = 111320 * Math.cos(pos.lat * Math.PI / 180), ky = 110540; let best = { d: Infinity, s: 0 }; const svi = [];
   for (let i = 1; i < PR.ll.length; i++) {
     const ax = (PR.ll[i - 1][1] - pos.lon) * kx, ay = (PR.ll[i - 1][0] - pos.lat) * ky, bx = (PR.ll[i][1] - pos.lon) * kx, by = (PR.ll[i][0] - pos.lat) * ky;
     const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy, u = l2 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / l2)) : 0;
     const px = ax + u * dx, py = ay + u * dy, d = Math.hypot(px, py);
-    if (d < best.d) best = { d, s: PR.kum[i - 1] + u * (PR.kum[i] - PR.kum[i - 1]) };
+    const q = { d, s: PR.kum[i - 1] + u * (PR.kum[i] - PR.kum[i - 1]) }; svi.push(q);
+    if (d < best.d) best = q;
   }
-  return best;
+  const od = PR.s || 0, cijena = q => q.s >= od ? q.s - od : (od - q.s) * 3;   /* naprijed je vjerojatnije nego natrag (tamo-natrag istom stazom) */
+  let izb = best;
+  for (const q of svi) if (q.d <= best.d + 25 && q.d <= 50 && cijena(q) < cijena(izb) - 60) izb = q;
+  return { d: best.d, s: izb.s };
 }
 function pratiPanel() {
   const el = $("#pratiPanel"); if (!PR.aktivna) { el.hidden = true; return; }
@@ -1618,7 +1638,8 @@ function pratiPanel() {
       PR.izvan = izvan;
       tijelo = `${izvan ? `<p class="kn-poruka" style="color:var(--sos)">${esc(t("prati_skrenuo", { d: fmtDist(n.d) }))}</p>` : ""}
         <div class="kn-stat"><b>${fmtDist(n.s)}</b><span>${esc(t("prati_prijedeno"))}</span><b>${fmtDist(Math.max(0, ukupno - n.s))}</b><span>${esc(t("kn_ostalo"))}</span></div>`;
-      if (ukupno - n.s < 30 && !PR.stigao) { PR.stigao = true; toast(t("kn_stigao")); }
+      PR.s = Math.max(PR.s, n.s); if (ukupno - n.s >= 30) PR.bioNaPutu = true;   /* „Stigao si” tek kad je dio rute stvarno prijeđen */
+      if (PR.bioNaPutu && ukupno - n.s < 30 && !PR.stigao) { PR.stigao = true; toast(t("kn_stigao")); }
     }
   }
   el.innerHTML = `<div class="kn-glava"><span class="small muted">${esc(t("prati_naslov"))} · ${esc(PR.ime)}</span></div>${tijelo}
@@ -1830,7 +1851,7 @@ function gastroLista() {
   const r = ref(), [, f] = G_FILTRI.find(([k]) => k === S.gastro.f);
   let list = TOCKE.filter(f).map(p => ({ p, d: hav(r, p), st: p.usluga ? rvStanje(p.usluga.radno_vrijeme) : null }));
   if (S.gastro.otvoreno) list = list.filter(x => x.st && x.st.otvoreno);
-  if (S.gastro.okusi) list = list.filter(x => x.p.usluga && x.p.usluga.okusi_tradicije);
+  if (S.gastro.okusi && S.gastro.f === "jelo") list = list.filter(x => x.p.usluga && x.p.usluga.okusi_tradicije);
   list.sort((a, b) => (b.p.usluga && b.p.usluga.partner ? 1 : 0) - (a.p.usluga && a.p.usluga.partner ? 1 : 0) || a.d - b.d);
   if (!list.length) return `<p class="muted" style="margin:0">${esc(t("gastro_nema"))}</p>`;
   return list.slice(0, 25).map(({ p, d }) => `<button class="list-row" data-open="${p.id}"><span class="dot" style="background:${boja(p)}"></span>
@@ -1864,7 +1885,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-gfil
 let gdje = null;
 function renderSigurnost() {
   const r = ref(), st = sunTimes(new Date(), r.lat, r.lon);
-  const povratak = new Date(Date.now() + 4 * 3600e3); povratak.setMinutes(Math.ceil(povratak.getMinutes() / 15) * 15 % 60);
+  const povratak = new Date(Date.now() + 4 * 3600e3); povratak.setMinutes(Math.ceil(povratak.getMinutes() / 15) * 15);
   const pv = String(povratak.getHours()).padStart(2, "0") + ":" + String(povratak.getMinutes()).padStart(2, "0");
   const tips = ["signal", "krpelji", "snijeg"];
   $("#sigurnost").innerHTML = `<h1>${esc(t("sigurnost"))}</h1>
@@ -1960,7 +1981,7 @@ async function spremiDatoteku(ime, sadrzaj, tip) {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 function izvozKopije() {
-  const data = { app: "gk-vodic", v: 1, t: new Date().toISOString(), favs: S.favs, moja: S.moja, car: S.car, pecati: S.pecati, tragovi: store.get("gk-tragovi", []), big: store.get("gk-big", false) };
+  const data = { app: "gk-vodic", v: 1, t: new Date().toISOString(), favs: S.favs, moja: S.moja, car: S.car, pecati: S.pecati, tragovi: store.get("gk-tragovi", []), izleti: miSvi(), big: store.get("gk-big", false) };
   spremiDatoteku("gorski-kotar-kopija-" + new Date().toISOString().slice(0, 10) + ".json", JSON.stringify(data, null, 1), "application/json");
 }
 function uvozKopije(file) {
@@ -1968,6 +1989,7 @@ function uvozKopije(file) {
     const d = JSON.parse(s); if (d.app !== "gk-vodic") throw 0;
     S.favs = Array.isArray(d.favs) ? d.favs.filter(i => BY[i]) : []; S.moja = Array.isArray(d.moja) ? d.moja : []; S.car = d.car || null; S.pecati = d.pecati && typeof d.pecati === "object" ? d.pecati : {};
     if (Array.isArray(d.tragovi)) store.set("gk-tragovi", d.tragovi);
+    if (Array.isArray(d.izleti)) miSpremi(d.izleti.filter(x => x && x.id && Array.isArray(x.tocke)));
     store.set("gk-pecati", S.pecati); store.set("gk-fav", S.favs); store.set("gk-moja", S.moja); store.set("gk-car", S.car); store.set("gk-big", !!d.big);
     document.documentElement.classList.toggle("big", !!d.big);
     renderChips(); renderMarkers(); renderCarMarker(); renderSigurnost(); toast(t("kopija_ok"));

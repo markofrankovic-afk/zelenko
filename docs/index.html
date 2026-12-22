@@ -156,6 +156,10 @@ h1{font-size:2.25em} h2{font-size:1.5em} h3{font-size:1.2em}
 .leaflet-container{font-family:var(--f-body);background:var(--map)}
 .leaflet-control-attribution{background:color-mix(in srgb,var(--surface) 85%,transparent)!important;color:var(--muted)!important}
 .leaflet-control-attribution a{color:var(--accent)!important}
+/* izvori karte stoje iznad popisa „Blizu”, a ne preko njega */
+#map .leaflet-bottom.leaflet-right{right:auto;left:0;bottom:var(--near-h,220px);max-width:calc(100% - 76px)}
+#v-karta.nav-mode #map .leaflet-bottom.leaflet-right{bottom:0;max-width:100%}
+#map .leaflet-control-attribution{font-size:10px;line-height:1.35;border-radius:0 8px 0 0}
 .lbl{font:700 14px var(--f-disp);color:var(--map-label);text-shadow:0 0 3px var(--map),0 0 3px var(--map),0 0 3px var(--map);white-space:nowrap;background:none;border:0;box-shadow:none;padding:0}
 .lbl.sm{font:600 12px var(--f-body)}
 .leaflet-tooltip.lbl:before{display:none}
@@ -216,7 +220,7 @@ h1{font-size:2.25em} h2{font-size:1.5em} h3{font-size:1.2em}
 .idea .b span{font-size:.9em;color:var(--muted)}
 
 /* sigurnost */
-.call{min-height:80px;border-radius:var(--r-lg);background:var(--sos);color:var(--on-sos);display:flex;align-items:center;justify-content:center;gap:14px;text-decoration:none}
+.call{min-height:80px;padding:8px 16px;border-radius:var(--r-lg);background:var(--sos);color:var(--on-sos);display:flex;align-items:center;justify-content:center;gap:14px;text-decoration:none}
 .call b{font:700 2.6em var(--f-disp)}
 details.tip{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px}
 details.tip summary{font-weight:700;min-height:28px;display:flex;align-items:center;justify-content:space-between;list-style:none}
@@ -304,7 +308,7 @@ dl.info{margin:0}
 .pecat-box.lynx{border-color:var(--amber)}
 .pecat.skriven{cursor:default;color:var(--muted)}
 .pecat.skriven .krug{font:700 2rem var(--f-disp);color:var(--amber);border-color:var(--amber)}
-.medo-go{align-self:flex-start;min-height:44px;margin:-4px 0 -10px;padding:0;border:0;background:none;color:var(--accent);font-weight:700;display:inline-flex;align-items:center;gap:4px;text-align:left}
+.medo-go{align-self:flex-start;min-height:44px;margin:-4px 0 -10px;padding:0;border:0;background:none;color:var(--accent-ink);font-weight:700;display:inline-flex;align-items:center;gap:4px;text-align:left}
 .medo-go .ic{width:16px;height:16px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tab-h) + var(--safe-b) + 16px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:var(--r-sm);z-index:2000;font-weight:600}
 </style>
