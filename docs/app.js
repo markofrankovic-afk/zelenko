@@ -139,7 +139,8 @@ function primijeniTemu(v) {
 function trakeSustava() {
   const B = NATIVNO && window.Capacitor.Plugins && window.Capacitor.Plugins.SystemBars; if (!B) return;
   const v = document.documentElement.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  try { Promise.resolve(B.setStyle({ style: v === "dark" ? "DARK" : "LIGHT" })).catch(() => {}); } catch (e) {}
+  const Tr = window.Capacitor.Plugins.Traka;
+  try { Promise.resolve(B.setStyle({ style: v === "dark" ? "DARK" : "LIGHT" })).then(() => Tr && Tr.boja({ boja: cv("--bg") })).catch(() => {}); } catch (e) {}
 }
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (store.get("gk-tema", "sustav") === "sustav") primijeniTemu("sustav"); });
 
