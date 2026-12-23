@@ -1204,7 +1204,7 @@ async function pozProvjeri() {
   const P = pozPlugin(); if (!P) return;
   if (!pozTreba()) { if (POZ.id != null) { const id = POZ.id; POZ.id = null; try { await P.removeWatcher({ id: await id }); } catch (e) {} } return; }
   if (POZ.id != null) return;
-  POZ.id = pozDozvole().then(() => P.addWatcher({ backgroundTitle: t("poz_naslov"), backgroundMessage: t("poz_tekst"), requestPermissions: false, stale: false, distanceFilter: 5 }, (l, err) => {
+  POZ.id = dozvole().then(() => P.addWatcher({ backgroundTitle: t("poz_naslov"), backgroundMessage: t("poz_tekst"), requestPermissions: false, stale: false, distanceFilter: 5 }, (l, err) => {
     if (err || !l) { if (err) pozKvar(); return; }
     S.pos = { lat: l.latitude, lon: l.longitude, acc: l.accuracy || 0, alt: l.altitude };
     if (SN.watch === "poz") snimTocka({ coords: l });
@@ -1213,6 +1213,8 @@ async function pozProvjeri() {
   POZ.id.catch(pozKvar);
 }
 /* dozvole jedna za drugom i prije dodatka: Android 14 servis za GPS ne pokreće bez dozvole za lokaciju, a kasnije ga dodatak ne pokušava opet */
+/* Android u isto vrijeme pokazuje samo jedan upit, drugi tiho odbije; zato svi čekaju isti niz */
+const dozvole = () => POZ.doz = POZ.doz || pozDozvole().finally(() => { POZ.doz = null; });
 async function pozDozvole() {
   const Z = window.Capacitor.Plugins.Zelenko, dano = async () => !!(Z && (await Z.lokacija()).ok);
   /* na upit se smije odgovoriti i nakon minute: čeka se sama dozvola, a ne prvi GPS signal */
@@ -1774,7 +1776,7 @@ function pratiPanel() {
     else {
       const izvan = n.d > 50;
       if (izvan && !PR.izvan) { try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {}
-        const LN = document.hidden && mrakLN(); if (LN) LN.schedule({ notifications: [{ id: 4502, title: t("prati_naslov"), body: t("prati_obavijest", { d: fmtDist(n.d) }) }] }).catch(() => {}); }
+        const LN = document.hidden && mrakLN(); if (LN) LN.schedule({ notifications: [{ id: 4502, isExactNotification: false, title: t("prati_naslov"), body: t("prati_obavijest", { d: fmtDist(n.d) }) }] }).catch(() => {}); }
       PR.izvan = izvan;
       const sad = Math.max(PR.s, n.s), sl = PR.st.find(q => q.s > sad + 30);
       tijelo = `${izvan ? `<p class="kn-poruka" style="color:var(--sos)">${esc(t("prati_skrenuo", { d: fmtDist(n.d) }))}</p>` : ""}
@@ -1858,7 +1860,7 @@ function mrakStart() {
   const LN = mrakLN(), zal = mrakZalazak();
   if (!LN || !zal || MRAK.zakazano || zal - MRAK.PRIJE < Date.now() + 60000) return;
   MRAK.zakazano = true;   /* i kad je ekran ugašen ili je aplikacija u pozadini */
-  LN.requestPermissions().then(p => p.display === "granted" ? LN.schedule({ notifications: [{ id: MRAK.id, title: t("mrak_naslov"), body: t("mrak_obavijest", { vrijeme: fmtTime(new Date(zal)) }), schedule: { at: new Date(zal - MRAK.PRIJE), allowWhileIdle: true } }] }) : null)
+  dozvole().then(() => LN.checkPermissions()).then(p => p.display === "granted" && MRAK.zakazano ? LN.schedule({ notifications: [{ id: MRAK.id, isExactNotification: false, title: t("mrak_naslov"), body: t("mrak_obavijest", { vrijeme: fmtTime(new Date(zal)) }), schedule: { at: new Date(zal - MRAK.PRIJE), allowWhileIdle: true } }] }) : null)
     .catch(() => { MRAK.zakazano = false; });
 }
 function mrakStop() {
