@@ -3,7 +3,7 @@
 "use strict";
 
 const CONFIG = {
-  verzija:"0.23.0",
+  verzija:"0.23.1",
   paket: "hr.frankovic.zelenko",   // Android paket na Google Playu (nakon prvog objavljivanja se ne može mijenjati)
   karta: "https://markofrankovic-afk.github.io/zelenko/karta/",   // pločice karte za aplikaciju s Playa (nisu u paketu)
   jezik: "hr",
@@ -131,9 +131,15 @@ function sunTimes(date, lat, lon) {
 /* ---------- tema: sustav / svijetla / tamna ---------- */
 function primijeniTemu(v) {
   if (v === "light" || v === "dark") document.documentElement.setAttribute("data-theme", v); else document.documentElement.removeAttribute("data-theme");
-  store.set("gk-tema", v || "sustav");
+  store.set("gk-tema", v || "sustav"); trakeSustava();
   if (map) { skiniPodlogu(); skiniPodlogu = osnova(map); renderMarkers(); renderCarMarker(); if (S.ruta) pokaziRutu(S.ruta);
     if (userMarker) { userMarker.setStyle({ color: cv("--marker-stroke"), fillColor: cv("--accent") }); userHalo.setStyle({ color: cv("--accent") }); } }
+}
+/* Android 16: aplikacija ide ispod sata i baterije, pa njihova boja mora pratiti temu aplikacije (DARK = svijetle ikone) */
+function trakeSustava() {
+  const B = NATIVNO && window.Capacitor.Plugins && window.Capacitor.Plugins.SystemBars; if (!B) return;
+  const v = document.documentElement.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  try { Promise.resolve(B.setStyle({ style: v === "dark" ? "DARK" : "LIGHT" })).catch(() => {}); } catch (e) {}
 }
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (store.get("gk-tema", "sustav") === "sustav") primijeniTemu("sustav"); });
 
@@ -1934,9 +1940,10 @@ document.addEventListener("click", e => { if (e.target.closest("[data-pro]")) op
   if (q === "0") store.set("gk-pro-test", false); else if (await provjeriKod(q)) store.set("gk-pro-test", true);
   history.replaceState(null, "", location.pathname + location.hash); })();
 if (NATIVNO) { if (window.CdvPurchase) kupnjaInit(); else document.addEventListener("deviceready", kupnjaInit, { once: true }); }
-/* Android tipka Natrag: zatvori prozor, pa se vrati na kartu, pa izađi */
+trakeSustava();
+/* Android tipka Natrag: zatvori prozor, pa se vrati na kartu, pa izađi (dok snima ili prati rutu samo se skloni, da GPS ne stane) */
 if (NATIVNO && window.Capacitor.Plugins && window.Capacitor.Plugins.App) window.Capacitor.Plugins.App.addListener("backButton", () => {
-  if (!$("#sheet").hidden) closeSheet(); else if (S.view !== "karta") go("karta"); else window.Capacitor.Plugins.App.exitApp();
+  if (!$("#sheet").hidden) closeSheet(); else if (S.view !== "karta") go("karta"); else if (pozTreba() || SN.stanje) window.Capacitor.Plugins.App.minimizeApp(); else window.Capacitor.Plugins.App.exitApp();
 });
 
 /* ---------- o aplikaciji: izvori, licence, privatnost, kontakt ---------- */
