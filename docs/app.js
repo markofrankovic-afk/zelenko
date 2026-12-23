@@ -139,7 +139,7 @@ function primijeniTemu(v) {
 function trakeSustava() {
   const B = NATIVNO && window.Capacitor.Plugins && window.Capacitor.Plugins.SystemBars; if (!B) return;
   const v = document.documentElement.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  const Tr = window.Capacitor.Plugins.Traka;
+  const Tr = window.Capacitor.Plugins.Zelenko;
   try { Promise.resolve(B.setStyle({ style: v === "dark" ? "DARK" : "LIGHT" })).then(() => Tr && Tr.boja({ boja: cv("--bg") })).catch(() => {}); } catch (e) {}
 }
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (store.get("gk-tema", "sustav") === "sustav") primijeniTemu("sustav"); });
@@ -1214,7 +1214,12 @@ async function pozProvjeri() {
 }
 /* dozvole jedna za drugom i prije dodatka: Android 14 servis za GPS ne pokreće bez dozvole za lokaciju, a kasnije ga dodatak ne pokušava opet */
 async function pozDozvole() {
-  if (GEO) await new Promise((ok, ne) => GEO.getCurrentPosition(ok, e => e && e.code === 1 ? ne(e) : ok(), { enableHighAccuracy: false, maximumAge: 600000, timeout: 5000 }));
+  const Z = window.Capacitor.Plugins.Zelenko, dano = async () => !!(Z && (await Z.lokacija()).ok);
+  /* na upit se smije odgovoriti i nakon minute: čeka se sama dozvola, a ne prvi GPS signal */
+  if (GEO && !(await dano())) await new Promise((ok, ne) => {
+    const tik = Z && setInterval(async () => { if (await dano()) { clearInterval(tik); ok(); } }, 400);
+    GEO.getCurrentPosition(() => { clearInterval(tik); ok(); }, e => { if (e && e.code === 1) { clearInterval(tik); ne(e); } else if (!Z) ok(); }, { enableHighAccuracy: false, maximumAge: 600000, timeout: Z ? 6e5 : 5000 });
+  });
   const LN = mrakLN(); if (LN) try { await LN.requestPermissions(); } catch (e) { /* bez dozvole se obavijest ne vidi, GPS svejedno radi */ }
 }
 function pozKvar() {   /* bez dozvole ili dodatka: obično praćenje dok je ekran upaljen */
